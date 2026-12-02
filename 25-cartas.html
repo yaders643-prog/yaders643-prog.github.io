@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf0ec">
+  
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+    <!-- Título -->
+    <title>Yader</title>
+
+    <!-- Imagen del Favicon -->
+    <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/yaders643-prog/favicons/1e55d8b47274b6f7d8a3b609d985a6d6ce22f383/IMG-20261125-WA1292.jpg">
+
+    <!-- Autor -->
+    <meta name="author" content="Yader Sanchez">
+
+    <!-- Copyright -->
+    <meta name="copyright" content="Todos los derechos reservados Yader Sanchez">
+
+    <!-- Open Graph (Facebook / WhatsApp) -->
+    <meta property="og:title" content="25 cartas de amor para ti.❤️🎄">
+
+    <!-- Mensaje en la descripcion -->
+    <meta property="og:description" content="Veinticinco días, veinticinco sobres y veinticinco cartas llenas de cariño. Cada día esconde unas palabras especiales para ti. Abre cada sobre y descubre lo que tengo guardado para tu corazón. ❤️✨">
+
+    <!-- Imagen arriba en la descripcion -->
+    <meta property="og:image" content="https://raw.githubusercontent.com/yaders643-prog/imagenes-web/995c56b4e3474886d0e8f7e4b844c251508111cf/25_cartas_para_ti.jpg">
+
+    <!-- Links del archivo/Nombre-->
+    <meta property="og:url" content="AQUI_TU_ENLACE_DEL_CALENDARIO">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Título de vista previa -->
+    <meta name="twitter:title" content="25 cartas de amor para ti ❤️🎄">
+
+    <!-- Descripcion de vista previa -->
+    <meta name="twitter:description" content="Un calendario de Adviento con 25 sobres, sorpresas y palabras especiales para ti.">
+
+    <!-- Imagen de vista previa -->
+    <meta name="twitter:image" content=" ">
+
+  
+<style>
+:root{
+--bg:#fbf0ec;--rose:#e9aeb9;--dust:#c97b8c;
+--deep:#8f4a5c;--cream:#fff8ee;--gold:#c9a24b;
+--ink:#5a3a40;
+--serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+--hand:"Segoe Script","Bradley Hand","Snell Roundhand","Brush Script MT",cursive;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+min-height:100vh;font-family:var(--serif);color:var(--ink);
+padding:0 16px 60px;overflow-x:hidden;
+background:
+radial-gradient(ellipse at 20% 0,#fff 0,transparent 50%),
+radial-gradient(ellipse at 90% 30%,#f6d5da 0,transparent 55%),
+var(--bg);
+background-attachment:fixed;
+}
+body::before{
+content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .4 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.p{position:absolute;top:-30px;opacity:0;animation:fall linear forwards}
+.p.up{top:auto;bottom:-30px;animation-name:rise}
+@keyframes fall{10%{opacity:.8}to{transform:translateY(110vh) translateX(40px) rotate(200deg);opacity:0}}
+@keyframes rise{10%{opacity:.7}to{transform:translateY(-110vh) translateX(-30px);opacity:0}}
+
+.bar{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:flex-end;padding:12px 0}
+.bar button{
+font:inherit;font-size:.85rem;color:var(--deep);
+background:rgba(255,248,238,.9);border:1px solid var(--rose);
+border-radius:20px;padding:7px 14px;cursor:pointer;transition:.2s
+}
+.bar button:hover{background:#fff;transform:translateY(-1px)}
+.bar button[aria-pressed=true]{background:var(--dust);color:#fff;border-color:var(--dust)}
+
+header{position:relative;z-index:2;text-align:center;max-width:720px;margin:10px auto 26px}
+h1{font-size:clamp(1.7rem,5vw,2.8rem);font-style:italic;font-weight:400;line-height:1.2;color:var(--deep)}
+.sub{margin-top:12px;font-size:1.05rem;opacity:.85}
+.orn{color:var(--gold);letter-spacing:.6em;margin-top:14px}
+#count{margin-top:18px;font-size:.98rem}
+.prog{max-width:320px;height:6px;margin:10px auto 0;background:#f1d6da;border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .8s}
+#ptxt{font-size:.85rem;margin-top:6px;opacity:.75}
+
+main{
+position:relative;z-index:2;max-width:980px;margin:0 auto;
+display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+gap:22px 18px
+}
+.slot{position:relative;border:0;background:none;font:inherit;padding:0;cursor:pointer;perspective:600px;text-align:left}
+.slot.big{grid-column:1/-1;justify-self:center;width:min(100%,400px);margin-top:14px}
+.env{position:relative;aspect-ratio:3/2;width:100%;font-size:16px;transition:transform .35s;filter:drop-shadow(0 6px 8px rgba(120,60,70,.2))}
+.slot:hover .env,.slot:focus-visible .env{transform:translateY(-6px) rotate(-1deg)}
+.slot:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:6px}
+.env .back,.env .front,.env .flap,.env .peek{position:absolute;inset:0;border-radius:4px}
+.env .back{background:var(--c1)}
+.env .front{background:linear-gradient(160deg,var(--c2),var(--c1));clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:3}
+.env .flap{background:linear-gradient(var(--c3),var(--c2));clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;z-index:5;transition:transform .7s,z-index 0s .35s}
+.env .peek{
+  inset:9% 7% 7%;
+  background:var(--cream);
+  z-index:2;
+  transition:transform 1s;
+  box-shadow:0 0 0 1px #ecd9c8 inset;
+  display:grid;
+  place-items:center;
+  font-family:Arial, Helvetica, sans-serif;
+  font-weight:600;
+  color:var(--deep);
+  font-size:1.2em;
+}
+  .env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.rise .peek{transform:translateY(-62%)}
+.seal{position:absolute;left:50%;top:56%;width:22%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;z-index:6;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e5a3af,var(--dust) 60%,var(--deep));color:#fff;font-size:1.05em;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:opacity .3s}
+.env.open .seal{opacity:0}
+.num{position:absolute;left:0;right:0;bottom:9%;text-align:center;z-index:4;font-size:1.5em;font-style:italic;color:var(--deep)}
+.deco{position:absolute;right:8%;bottom:10%;z-index:4;color:var(--gold);font-size:.95em}
+.tick{position:absolute;left:8%;top:10%;z-index:6;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--dust);font-size:12px;display:none;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.slot.done .tick{display:grid}
+.slot.big .env{font-size:22px}
+.slot.big .seal{width:26%;background:radial-gradient(circle at 35% 30%,#f7e29a,var(--gold) 60%,#8d6d1f);font-size:1.6em;animation:glow 2.6s infinite}
+@keyframes glow{50%{box-shadow:0 0 18px 6px rgba(231,196,100,.6)}}
+.slot.big .num{font-size:1.2em;bottom:6%}
+.v0{--c1:#f3c9d0;--c2:#f8dce0;--c3:#fbe8ea}
+.v1{--c1:#efd6c5;--c2:#f7e6d8;--c3:#fbf0e6}
+.v2{--c1:#e7b8c4;--c2:#f1ccd5;--c3:#f7dde3}
+.v3{--c1:#f5d9d2;--c2:#fbe8e3;--c3:#fff3ef}
+.v4{--c1:#dcb5bd;--c2:#eac9cf;--c3:#f4dadd}
+.vg{--c1:#f2dfae;--c2:#f8ebc7;--c3:#fdf4dc}
+
+#ov{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(90,45,55,.55);backdrop-filter:blur(4px);padding:14px}
+#ov.on{display:grid;animation:fade .4s}
+@keyframes fade{from{opacity:0}}
+#stage{width:min(86vw,400px);transition:opacity .5s,transform .6s}
+#stage .env{font-size:21px}
+#stage.gone{opacity:0;transform:scale(.8) translateY(40px);pointer-events:none;position:absolute}
+#letter{display:none;position:relative;width:min(94vw,560px);max-height:90vh;overflow:auto;background:var(--cream);padding:34px 30px 26px;border-radius:6px;background-image:repeating-linear-gradient(transparent 0 33px,rgba(201,123,140,.13) 33px 34px);box-shadow:0 0 0 1px #ecd9c8,0 0 0 8px var(--cream),0 0 0 9px #e9cfd2,0 24px 60px rgba(60,20,30,.4)}
+#letter.show{display:block;animation:unfold .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes unfold{from{opacity:0;transform:translateY(60px) scale(.7) rotateX(50deg)}}
+#letter.xmas{background-color:#fffaf0;box-shadow:0 0 0 1px var(--gold),0 0 0 8px #fffaf0,0 0 0 9px var(--gold),0 0 50px rgba(231,196,100,.5),0 24px 60px rgba(60,20,30,.4)}
+#letter .d{font-size:.85rem;color:var(--dust);font-style:italic}
+#letter h2{font-weight:400;font-style:italic;font-size:1.5rem;color:var(--deep);margin:4px 0 14px}
+
+  #letter .tp{
+  font-family:Arial, Helvetica, sans-serif !important;
+  font-size:1rem;
+  font-weight:400;
+  line-height:34px;
+  margin-bottom:0;
+  text-indent:1.2em;
+}
+
+#letter .final{
+  font-family:Arial, Helvetica, sans-serif !important;
+  font-weight:600;
+  margin-top:14px;
+  font-size:1.1rem;
+  color:var(--deep);
+  text-indent:0;
+}
+
+#letter .sg{
+  font-family:Arial, Helvetica, sans-serif !important;
+  font-size:1rem;
+  font-weight:600;
+  text-align:right;
+  margin-top:10px;
+  color:var(--deep);
+}
+
+  #x{display:block;margin:18px auto 0;font:inherit;background:var(--dust);color:#fff;border:0;border-radius:22px;padding:9px 26px;cursor:pointer;transition:.2s}
+#x:hover{background:var(--deep)}
+footer{text-align:center;margin-top:50px;font-size:.85rem;opacity:.6;position:relative;z-index:2}
+@media(max-width:520px){
+main{grid-template-columns:repeat(2,1fr);gap:22px 14px}
+#letter{padding:26px 20px 20px}
+#letter .tp{font-size:1.1rem}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation-duration:.01s!important;transition-duration:.01s!important}
+.p{display:none}
+}
+</style>
+</head>
+
+<body>
+<div id="fx"></div>
+
+<div class="bar">
+<button id="bMusic" aria-pressed="false">♪ Música</button>
+<button id="bSfx" aria-pressed="true">🔔 Sonidos</button>
+</div>
+
+<header>
+<h1>25 días, 25 razones para recordarte cuánto te quiero.</h1>
+<p class="sub">Cada día esconde una pequeña sorpresa. Abre un sobre y descubre lo que tengo guardado para ti.</p>
+<div class="orn">✦ ♥ ✦</div>
+<p id="count"></p>
+<div class="prog"><i id="pbar"></i></div>
+<p id="ptxt"></p>
+</header>
+
+<main id="grid"></main>
+<footer>Hecho con mucho cariño, para ti.</footer>
+
+<div id="ov" role="dialog" aria-modal="true" aria-label="Carta">
+<div id="stage"></div>
+<article id="letter">
+<div class="d" id="ld"></div>
+<h2 id="lt"></h2>
+<div class="t" id="lb"></div>
+<div class="sg" id="ls"></div>
+<button id="x">Cerrar carta</button>
+</article>
+</div>
+
+<script>
+/* ===== PERSONALIZA AQUÍ ===== */
+const PARA = "Emi", DE = "Yader";
+
+/* ===== LAS 25 CARTAS ===== */
+const CARTAS = [
+["Una pequeña sorpresa para empezar","Hoy empieza diciembre y quise empezarlo contigo. Durante veinticinco días te voy a dejar una carta cada día, sin apuro y sin más plan que recordarte lo que siento.|No hace falta que pase nada extraordinario hoy. Solo quiero que abras este sobre y sepas que alguien piensa en ti con una sonrisa."],
+["Lo bonito que fue conocerte","A veces me detengo a pensar en lo distinto que sería mi vida si no te hubiera conocido, y me da una gratitud enorme que haya pasado.|Contigo descubrí que querer a alguien también es sentirse en casa. Gracias por haber llegado."],
+["Las pequeñas cosas que me gustan de ti","Tu forma de reírte cuando algo te sorprende. La manera en que me escuchas de verdad. Esos gestos pequeños que quizás ni notas, pero que yo guardo todos.|Me enamoro un poquito más en esos detalles, sin que tú tengas que hacer nada especial."],
+["Un recuerdo especial","Hay un momento contigo al que vuelvo cuando necesito calma. Nada espectacular: tú, yo y esa sensación de que todo estaba bien.|Si alguna vez me preguntan qué es ser feliz, creo que describiría ese rato."],
+["Las razones por las que eres importante","Eres importante porque contigo puedo ser yo sin esforzarme. Porque me haces querer ser mejor, sin presionarme.|Y porque, cuando estás cerca, hasta los días pesados se sienten más ligeros. Eso no es poca cosa."],
+["Una carta para hacerte sonreír","Prueba esto: respira hondo y piensa en la última vez que nos reímos tanto que nos dolió la cara. ¿Ya? Seguro estás sonriendo.|Misión cumplida. Quédate con esa sonrisa un rato más, que te queda preciosa."],
+["Lo mucho que disfruto tu compañía","Contigo hasta lo más simple se convierte en plan: caminar, comer algo, quedarnos callados un rato.|No necesito grandes planes mientras estés a mi lado. Tu compañía es mi lugar favorito."],
+["Una promesa sincera","No te prometo que todo será perfecto, porque no lo será. Te prometo que voy a estar, que voy a escucharte y que voy a elegirte incluso en los días difíciles.|Es una promesa sencilla, pero la hago con todo el corazón."],
+["Lo que admiro de ti","Admiro tu fuerza, aunque a veces no la veas. Admiro cómo sigues adelante, cómo te preocupas por los demás y cómo no dejas de ser tú.|Aprendo de ti más de lo que imaginas, y me enorgullece caminar a tu lado."],
+["Un mensaje para un día difícil","Si hoy pesa todo un poco más, quiero que recuerdes que no tienes que poder con todo tú solo.|Descansa, respira, llora si lo necesitas. Mañana será otro día y yo sigo aquí, contigo, sin condiciones."],
+["Cómo haces especiales los días comunes","Un martes cualquiera, un mensaje tuyo y ya cambió mi día. Un rato de nada, contigo, y ya fue lindo.|Tienes ese talento de convertir lo común en algo que quiero recordar. Gracias por eso."],
+["Un recuerdo que quisiera repetir","Si pudiera elegir un día para vivirlo otra vez, elegiría uno de esos en los que no teníamos prisa.|Pero lo mejor es que todavía podemos crear otros iguales. Ya tengo ganas de volver a tenerte tiempo completo."],
+["Las cosas que todavía quiero vivir contigo","Quiero viajes que no planeamos bien, fotos mal enfocadas, noches de películas que no terminamos de ver.|Quiero aprender cosas nuevas contigo y también repetir las de siempre. Todo lo que viene contigo me emociona."],
+["Una carta llena de gratitud","Gracias por tu paciencia cuando me cuesta decir las cosas. Gracias por los abrazos a tiempo y por las palabras justas.|Gracias por quedarte. Lo noto, lo valoro, y no quiero que se me olvide decírtelo."],
+["Lo que significa tenerte en mi vida","Tenerte significa tranquilidad. Significa tener a alguien a quien contarle lo bueno y lo malo, y saber que va a importarle.|Significa que no estoy solo en esto. Y eso, créeme, lo cambia todo."],
+["Para recordarte cuánto te quiero","Te lo digo directo, sin adornos: te quiero. Te quiero cuando estás cerca y cuando no, cuando todo va bien y cuando no tanto.|Si algún día lo dudas, vuelve a esta carta."],
+["Una pequeña confesión de amor","Confieso que a veces releo nuestras conversaciones y sonrío solo. Confieso que pienso en ti más de lo que te digo.|Y confieso que me asusta un poquito lo mucho que te quiero, pero me asusta de la mejor manera."],
+["Un deseo para nuestro futuro","Deseo que sigamos eligiéndonos cada día, que crezcamos juntos y que nunca nos falte la paciencia ni las ganas de abrazarnos.|Deseo un futuro sencillo y lleno de nosotros. Con eso me alcanza."],
+["Los abrazos y la tranquilidad","Hay abrazos que arreglan el día entero, y los tuyos son de esos. Me bajas las revoluciones sin decir nada.|Si pudiera guardar uno en una caja para abrirlo cuando lo necesito, sería el tuyo."],
+["Lo especial que eres para mí","No eres uno más en mi vida. Eres de esas personas que llegan y reorganizan todo, para bien.|Me haces sentir visto, querido y a salvo. No sé cómo lo haces, pero no pares nunca."],
+["Un mensaje lleno de ilusión","Faltan pocos días para Navidad y me emociona tanto como cuando era niño. Pero esta vez la ilusión tiene tu nombre.|Estoy contando los días para verte, abrazarte y compartir estas fiestas contigo."],
+["Todo lo que agradezco de nuestra historia","Agradezco los comienzos nerviosos, las conversaciones largas y hasta los malentendidos que aprendimos a resolver.|Cada capítulo nos trajo hasta aquí, y no cambiaría ninguno. Nuestra historia me gusta tal cual es."],
+["Para recordarte que eres amado","Hay días en que uno olvida cuánto lo quieren. Por si hoy es uno de esos: eres amado, de verdad.|Por mí, por quienes te rodean y por la vida que tocas con tu forma de ser. Nunca lo dudes."],
+["Una carta para Nochebuena","Mañana es Navidad, y esta noche solo quiero agradecerte. Por este año, por tu cariño, por hacerme sentir acompañado.|Que esta Nochebuena te encuentre en paz, con el corazón lleno y sabiendo que alguien te quiere muchísimo."],
+["Feliz Navidad","Llegamos al último sobre. Veinticinco cartas para decirte, de mil maneras, algo muy simple: gracias por existir en mi vida.|Gracias por tu cariño, por tu paciencia, por cada risa y por cada abrazo. Si este año aprendí algo, es que el amor se nota en lo pequeño y en lo constante, y tú me lo muestras todos los días.|Mi deseo de Navidad es sencillo: seguir a tu lado, cuidarte y que nunca te falten motivos para sonreír.|Este calendario termina aquí, pero todavía me quedan muchísimas cosas bonitas por decirte. ¡Feliz Navidad, mi amor!"]
+];
+
+/* ===== ESTADO Y ALMACENAMIENTO ===== */
+const $ = s => document.querySelector(s);
+const store = {
+get(k,d){
+try{
+const v=localStorage.getItem(k);
+return v ? JSON.parse(v) : d;
+}catch(e){return d;}
+},
+set(k,v){
+try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}
+}
+};
+
+let opened = new Set(store.get("adv_open",[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=25));
+let sfxOn = true;
+let musicOn = false;
+  let musicStarted = false;
+
+function startMusic(){
+if(musicStarted)return;
+
+musicStarted=true;
+musicOn=true;
+
+const btn=$("#bMusic");
+btn.setAttribute("aria-pressed","true");
+
+ctx();
+step=0;
+music();
+}
+const DECO=["♥","★","❀","❄","✦"];
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ===== SOBRES ===== */
+function envHTML(n,peekText=""){
+const big=n===25;
+return `
+<div class="env ${big?"vg":"v"+(n%5)}">
+<div class="back"></div>
+<div class="peek">${peekText}</div>
+<div class="front"></div>
+<div class="flap"></div>
+<div class="seal">${big?"♥":DECO[(n+2)%5]}</div>
+<div class="num">${n}</div>
+${big?"":`<div class="deco">${DECO[n%5]}</div>`}
+<div class="tick">✓</div>
+</div>`;
+}
+
+function render(){
+const g=$("#grid");
+g.innerHTML="";
+for(let n=1;n<=25;n++){
+const b=document.createElement("button");
+b.type="button";
+b.className="slot"+(n===25?" big":"")+(opened.has(n)?" done":"");
+b.setAttribute("aria-label",`Sobre del ${n} de diciembre${opened.has(n)?", abierto":""}`);
+b.innerHTML=envHTML(n);
+b.addEventListener("click",()=>openLetter(n));
+g.appendChild(b);
+}
+$("#count").textContent="Todos los sobres están listos para ti. Ábrelos cuando quieras.";
+$("#pbar").style.width=(opened.size/25*100)+"%";
+$("#ptxt").textContent=`Has abierto ${opened.size} de 25 cartas`;
+}
+
+/* ===== APERTURA DE CARTAS ===== */
+let timers=[];
+
+function openLetter(n){
+if(n<1||n>25)return;
+
+startMusic();
+sfx();
+
+const [t,txt]=CARTAS[n-1];
+const st=$("#stage"),L=$("#letter"),ov=$("#ov");
+
+st.className="";
+L.className="";
+st.innerHTML=envHTML(n,"♥");
+ov.classList.add("on");
+
+$("#ld").textContent=`${n} de diciembre`;
+$("#lt").textContent=t;
+
+const lb=$("#lb");
+lb.innerHTML="";
+txt.split("|").forEach((p,i,a)=>{
+const e=document.createElement("p");
+e.textContent=p;
+e.className="tp"+(n===25&&i===a.length-1?" final":"");
+lb.appendChild(e);
+});
+
+$("#ls").textContent=n===25?`Siempre tuya, ${DE}`:`Para ${PARA}, con cariño · ${DE}`;
+
+const env=st.firstElementChild;
+const k=reduce?0.1:1;
+
+timers.forEach(clearTimeout);
+timers=[
+setTimeout(()=>env.classList.add("open"),250*k),
+setTimeout(()=>{env.classList.add("rise");chime();},900*k),
+setTimeout(()=>{
+st.classList.add("gone");
+L.className="show"+(n===25?" xmas":"");
+burst(n===25?26:10);
+},2000*k)
+];
+
+opened.add(n);
+store.set("adv_open",[...opened]);
+}
+
+function closeLetter(){
+timers.forEach(clearTimeout);
+$("#ov").classList.remove("on");
+$("#letter").className="";
+$("#stage").className="";
+render();
+}
+
+$("#x").addEventListener("click",closeLetter);
+$("#ov").addEventListener("click",e=>{
+if(e.target.id==="ov")closeLetter();
+});
+window.addEventListener("keydown",e=>{
+if(e.key==="Escape" && $("#ov").classList.contains("on"))closeLetter();
+});
+
+/* ===== PARTÍCULAS ===== */
+function particle(ch,up,col){
+if(reduce)return;
+const p=document.createElement("span");
+p.className="p"+(up?" up":"");
+p.textContent=ch;
+p.style.left=Math.random()*100+"vw";
+p.style.fontSize=(10+Math.random()*16)+"px";
+p.style.color=col;
+p.style.animationDuration=(7+Math.random()*7)+"s";
+$("#fx").appendChild(p);
+setTimeout(()=>p.remove(),15000);
+}
+
+setInterval(()=>{
+if(!document.hidden)particle("♥",true,"#e9aeb9");
+},1500);
+
+setInterval(()=>{
+if(!document.hidden)particle(Math.random()<.5?"❄":"✦",false,Math.random()<.5?"#fff":"#c9a24b");
+},900);
+
+function burst(n){
+for(let i=0;i<n;i++){
+setTimeout(()=>particle(i%3?"♥":"✦",true,i%3?"#e9aeb9":"#c9a24b"),i*90);
+}
+}
+
+/* ===== AUDIO SINTETIZADO ===== */
+let ac,master;
+
+function ctx(){
+if(!ac){
+const A=window.AudioContext||window.webkitAudioContext;
+if(!A)return null;
+ac=new A();
+master=ac.createGain();
+master.gain.value=.9;
+master.connect(ac.destination);
+}
+if(ac.state==="suspended")ac.resume();
+return ac;
+}
+
+function note(f,d,v,type="triangle",when=0){
+const a=ctx();
+if(!a)return;
+const t=a.currentTime+when;
+const o=a.createOscillator();
+const g=a.createGain();
+o.type=type;
+o.frequency.value=f;
+g.gain.setValueAtTime(.0001,t);
+g.gain.exponentialRampToValueAtTime(v,t+.02);
+g.gain.exponentialRampToValueAtTime(.0001,t+d);
+o.connect(g);
+g.connect(master);
+o.start(t);
+o.stop(t+d+.05);
+}
+
+function sfx(){
+if(!sfxOn)return;
+const a=ctx();
+if(!a)return;
+const len=Math.floor(a.sampleRate*.35);
+const buf=a.createBuffer(1,len,a.sampleRate);
+const d=buf.getChannelData(0);
+for(let i=0;i<len;i++){
+d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);
+}
+const s=a.createBufferSource();
+const f=a.createBiquadFilter();
+const g=a.createGain();
+s.buffer=buf;
+f.type="bandpass";
+f.frequency.value=2400;
+g.gain.value=.12;
+s.connect(f);
+f.connect(g);
+g.connect(master);
+s.start();
+}
+
+function chime(){
+if(!sfxOn)return;
+[880,1108.7,1318.5].forEach((f,i)=>note(f,1.2,.07,"sine",i*.14));
+}
+
+const musicaNavidena = new Audio("https://github.com/yaders643-prog/M-sica-amor./raw/c3a688af05011a29be2656c4c2e53fe802fa1ce4/Golden-Bronw.mp3");
+
+musicaNavidena.loop = true;
+musicaNavidena.volume = 0.35;
+
+function music(){
+  if(!musicOn)return;
+
+  musicaNavidena.play().catch(error=>{
+    console.log("Toca nuevamente para reproducir la música.");
+  });
+}
+
+function stopMusic(){
+  musicaNavidena.pause();
+}
+
+$("#bMusic").addEventListener("click",e=>{
+  musicOn=!musicOn;
+
+  e.currentTarget.setAttribute(
+    "aria-pressed",
+    String(musicOn)
+  );
+
+  if(musicOn){
+    music();
+  }else{
+    stopMusic();
+  }
+});
+$("#bSfx").setAttribute("aria-pressed",String(sfxOn));
+
+/* ===== INICIAR CALENDARIO ===== */
+render();
+
+</script>
+</body>
+</html>
