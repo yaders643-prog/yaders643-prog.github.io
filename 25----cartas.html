@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf0ec">
+  
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+           <!-- Título -->
+    <title>Yader - Sánchez</title>
+
+    <!-- Imagen del Favicon -->
+    <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/yaders643-prog/favicons/1e55d8b47274b6f7d8a3b609d985a6d6ce22f383/IMG-20261125-WA1292.jpg">
+
+
+    <!-- Autor -->
+    <meta name="author" content="Yader Sanchez">
+    <meta name="copyright" content="Todos los derechos reservados Yader Sanchez">
+
+    <!-- Open Graph (Facebook / WhatsApp) -->
+ <meta property="og:title" content="25 cartas de amor para ti ❤️🎄">
+
+<meta property="og:description" content="Veinticinco días, veinticinco sobres y veinticinco pequeñas sorpresas. Cada carta guarda palabras especiales, recuerdos y sentimientos que quiero compartir contigo. Abre una cada día y descubre lo que mi corazón tiene para ti. ❤️✨">
+
+    <!-- Imagen arriba en la descripcion -->
+    <meta property="og:image" content="https://raw.githubusercontent.com/yaders643-prog/imagenes-web/refs/heads/main/Oye%20mi%20amor%20%F0%9F%AB%A3%F0%9F%A5%BA%20_fypreels%E3%82%B7%E3%82%9A%20_fypage(JPG)_1.jpg">
+
+    <!-- Links del archivo/Nombre-->
+    <meta property="og:url" content="https://yaders643-prog.github.io/Galaxia.html">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+
+ <!-- Aquí seguiría tu CSS o scripts -->
+  
+<style>
+:root{
+--bg:#fbf0ec;--rose:#e9aeb9;--dust:#c97b8c;
+--deep:#8f4a5c;--cream:#fff8ee;--gold:#c9a24b;
+--ink:#5a3a40;
+--serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+--hand:"Segoe Script","Bradley Hand","Snell Roundhand","Brush Script MT",cursive;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+min-height:100vh;font-family:var(--serif);color:var(--ink);
+padding:0 16px 60px;overflow-x:hidden;
+background:
+radial-gradient(ellipse at 20% 0,#fff 0,transparent 50%),
+radial-gradient(ellipse at 90% 30%,#f6d5da 0,transparent 55%),
+var(--bg);
+background-attachment:fixed;
+}
+body::before{
+content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .4 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.p{position:absolute;top:-30px;opacity:0;animation:fall linear forwards}
+.p.up{top:auto;bottom:-30px;animation-name:rise}
+@keyframes fall{10%{opacity:.8}to{transform:translateY(110vh) translateX(40px) rotate(200deg);opacity:0}}
+@keyframes rise{10%{opacity:.7}to{transform:translateY(-110vh) translateX(-30px);opacity:0}}
+
+.bar{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:flex-end;padding:12px 0}
+.bar button{
+font:inherit;font-size:.85rem;color:var(--deep);
+background:rgba(255,248,238,.9);border:1px solid var(--rose);
+border-radius:20px;padding:7px 14px;cursor:pointer;transition:.2s
+}
+.bar button:hover{background:#fff;transform:translateY(-1px)}
+.bar button[aria-pressed=true]{background:var(--dust);color:#fff;border-color:var(--dust)}
+
+header{position:relative;z-index:2;text-align:center;max-width:720px;margin:10px auto 26px}
+h1{font-size:clamp(1.7rem,5vw,2.8rem);font-style:italic;font-weight:400;line-height:1.2;color:var(--deep)}
+.sub{margin-top:12px;font-size:1.05rem;opacity:.85}
+.orn{color:var(--gold);letter-spacing:.6em;margin-top:14px}
+#count{margin-top:18px;font-size:.98rem}
+.prog{max-width:320px;height:6px;margin:10px auto 0;background:#f1d6da;border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .8s}
+#ptxt{font-size:.85rem;margin-top:6px;opacity:.75}
+
+main{
+position:relative;z-index:2;max-width:980px;margin:0 auto;
+display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+gap:22px 18px
+}
+.slot{position:relative;border:0;background:none;font:inherit;padding:0;cursor:pointer;perspective:600px;text-align:left}
+.slot.big{grid-column:1/-1;justify-self:center;width:min(100%,400px);margin-top:14px}
+.env{position:relative;aspect-ratio:3/2;width:100%;font-size:16px;transition:transform .35s;filter:drop-shadow(0 6px 8px rgba(120,60,70,.2))}
+.slot:hover .env,.slot:focus-visible .env{transform:translateY(-6px) rotate(-1deg)}
+.slot:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:6px}
+.env .back,.env .front,.env .flap,.env .peek{position:absolute;inset:0;border-radius:4px}
+.env .back{background:var(--c1)}
+.env .front{background:linear-gradient(160deg,var(--c2),var(--c1));clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:3}
+.env .flap{background:linear-gradient(var(--c3),var(--c2));clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;z-index:5;transition:transform .7s,z-index 0s .35s}
+.env .peek{
+  inset:9% 7% 7%;
+  background:var(--cream);
+  z-index:2;
+  transition:transform 1s;
+  box-shadow:0 0 0 1px #ecd9c8 inset;
+  display:grid;
+  place-items:center;
+  font-family:Arial, Helvetica, sans-serif;
+  font-weight:600;
+  color:var(--deep);
+  font-size:1.2em;
+}
+  .env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.rise .peek{transform:translateY(-62%)}
+.seal{position:absolute;left:50%;top:56%;width:22%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;z-index:6;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e5a3af,var(--dust) 60%,var(--deep));color:#fff;font-size:1.05em;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:opacity .3s}
+.env.open .seal{opacity:0}
+.num{position:absolute;left:0;right:0;bottom:9%;text-align:center;z-index:4;font-size:1.5em;font-style:italic;color:var(--deep)}
+.deco{position:absolute;right:8%;bottom:10%;z-index:4;color:var(--gold);font-size:.95em}
+.tick{position:absolute;left:8%;top:10%;z-index:6;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--dust);font-size:12px;display:none;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.slot.done .tick{display:grid}
+.slot.big .env{font-size:22px}
+.slot.big .seal{width:26%;background:radial-gradient(circle at 35% 30%,#f7e29a,var(--gold) 60%,#8d6d1f);font-size:1.6em;animation:glow 2.6s infinite}
+@keyframes glow{50%{box-shadow:0 0 18px 6px rgba(231,196,100,.6)}}
+.slot.big .num{font-size:1.2em;bottom:6%}
+.v0{--c1:#f3c9d0;--c2:#f8dce0;--c3:#fbe8ea}
+.v1{--c1:#efd6c5;--c2:#f7e6d8;--c3:#fbf0e6}
+.v2{--c1:#e7b8c4;--c2:#f1ccd5;--c3:#f7dde3}
+.v3{--c1:#f5d9d2;--c2:#fbe8e3;--c3:#fff3ef}
+.v4{--c1:#dcb5bd;--c2:#eac9cf;--c3:#f4dadd}
+.vg{--c1:#f2dfae;--c2:#f8ebc7;--c3:#fdf4dc}
+
+#ov{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(90,45,55,.55);backdrop-filter:blur(4px);padding:14px}
+#ov.on{display:grid;animation:fade .4s}
+@keyframes fade{from{opacity:0}}
+#stage{width:min(86vw,400px);transition:opacity .5s,transform .6s}
+#stage .env{font-size:21px}
+#stage.gone{opacity:0;transform:scale(.8) translateY(40px);pointer-events:none;position:absolute}
+#letter{display:none;position:relative;width:min(94vw,560px);max-height:90vh;overflow:auto;background:var(--cream);padding:34px 30px 26px;border-radius:6px;background-image:repeating-linear-gradient(transparent 0 33px,rgba(201,123,140,.13) 33px 34px);box-shadow:0 0 0 1px #ecd9c8,0 0 0 8px var(--cream),0 0 0 9px #e9cfd2,0 24px 60px rgba(60,20,30,.4)}
+#letter.show{display:block;animation:unfold .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes unfold{from{opacity:0;transform:translateY(60px) scale(.7) rotateX(50deg)}}
+#letter.xmas{background-color:#fffaf0;box-shadow:0 0 0 1px var(--gold),0 0 0 8px #fffaf0,0 0 0 9px var(--gold),0 0 50px rgba(231,196,100,.5),0 24px 60px rgba(60,20,30,.4)}
+#letter .d{font-size:.85rem;color:var(--dust);font-style:italic}
+#letter h2{font-weight:400;font-style:italic;font-size:1.5rem;color:var(--deep);margin:4px 0 14px}
+
+  #letter .tp{
+  font-family:Arial, Helvetica, sans-serif !important;
+  font-size:1rem;
+  font-weight:400;
+  line-height:34px;
+  margin-bottom:0;
+  text-indent:1.2em;
+}
+
+#letter .final{
+  font-family:Arial, Helvetica, sans-serif !important;
+  font-weight:600;
+  margin-top:14px;
+  font-size:1.1rem;
+  color:var(--deep);
+  text-indent:0;
+}
+
+#letter .sg{
+  font-family:Arial, Helvetica, sans-serif !important;
+  font-size:1rem;
+  font-weight:600;
+  text-align:right;
+  margin-top:10px;
+  color:var(--deep);
+}
+
+  #x{display:block;margin:18px auto 0;font:inherit;background:var(--dust);color:#fff;border:0;border-radius:22px;padding:9px 26px;cursor:pointer;transition:.2s}
+#x:hover{background:var(--deep)}
+footer{text-align:center;margin-top:50px;font-size:.85rem;opacity:.6;position:relative;z-index:2}
+@media(max-width:520px){
+main{grid-template-columns:repeat(2,1fr);gap:22px 14px}
+#letter{padding:26px 20px 20px}
+#letter .tp{font-size:1.1rem}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation-duration:.01s!important;transition-duration:.01s!important}
+.p{display:none}
+}
+</style>
+</head>
+
+<body>
+<div id="fx"></div>
+
+<div class="bar">
+<button id="bMusic" aria-pressed="false">♪ Música</button>
+<button id="bSfx" aria-pressed="true">🔔 Sonidos</button>
+</div>
+
+<header>
+<h1>25 días, 25 razones para recordarte cuánto te quiero.</h1>
+<p class="sub">Cada día esconde una pequeña sorpresa. Abre un sobre y descubre lo que tengo guardado para ti.</p>
+<div class="orn">✦ ♥ ✦</div>
+<p id="count"></p>
+<div class="prog"><i id="pbar"></i></div>
+<p id="ptxt"></p>
+</header>
+
+<main id="grid"></main>
+<footer>Hecho con mucho cariño, para ti.</footer>
+
+<div id="ov" role="dialog" aria-modal="true" aria-label="Carta">
+<div id="stage"></div>
+<article id="letter">
+<div class="d" id="ld"></div>
+<h2 id="lt"></h2>
+<div class="t" id="lb"></div>
+<div class="sg" id="ls"></div>
+<button id="x">Cerrar carta</button>
+</article>
+</div>
+
+<script>
+/* ===== PERSONALIZA AQUÍ ===== */
+const PARA = "Valentina", DE = "Sebastian";
+
+/* ===== LAS 25 CARTAS ===== */
+
+const CARTAS = [
+["Una pequeña sorpresa para empezar","Ya empezo diciembre y quise recibir este mes de una manera diferente: dedicándote unas palabras que puedas guardar en el corazón. Durante veinticinco días encontrarás una carta esperándote, cada una con un pensamiento, un sentimiento o una pequeña parte de todo lo bonito que me inspiras. No quiero que sean simples mensajes que leas y olvides; deseo que, al abrir cada sobre, puedas sentir el cariño con el que fueron escritos.|Quizás te preguntes por qué quise preparar algo así. La respuesta es sencilla: porque hay personas que merecen detalles que no necesitan una fecha especial para existir. Y tú eres una de ellas. Hoy solamente quiero regalarte esta primera sorpresa y recordarte que, entre tantas cosas que pueden suceder en un día, siempre hay un motivo para sonreír cuando alguien ocupa un lugar bonito en tus pensamientos. Espero que esta pequeña aventura te haga sentir tan especial como lo eres para mí."],
+
+["Lo bonito que fue conocerte","A veces pienso en todas las personas que pasan por nuestra vida sin dejar una huella importante, y después pienso en ti. Me doy cuenta de que conocerte ha sido una de esas experiencias que uno agradece sin necesidad de encontrar demasiadas explicaciones. Hay encuentros que parecen sencillos al principio, pero con el tiempo adquieren un significado que jamás imaginamos.|Me gusta recordar cómo comenzó todo, aquellas primeras conversaciones y esos pequeños momentos que poco a poco fueron despertando mi interés por ti. No sé qué tenía preparado la vida cuando nuestros caminos se encontraron, pero sí sé que me alegra que haya sucedido. Conocerte me ha permitido descubrir a una mujer que merece ser apreciada por su manera de ser, por su esencia y por todas esas cualidades que la hacen única. Si pudiera volver a ese primer encuentro, lo viviría nuevamente con la misma ilusión."],
+
+["Las pequeñas cosas que me gustan de ti","Hay muchas cosas de ti que me llaman la atención, y curiosamente no todas son cosas que se puedan explicar con facilidad. Me gusta tu manera de expresarte, la forma en que sonríes cuando algo te causa alegría y esa manera tan tuya de convertir una conversación sencilla en un momento agradable. Me gustan esos detalles que quizás para ti pasan desapercibidos, pero que yo alcanzo a notar y termino guardando en mi memoria.|También me gusta descubrir poco a poco tu personalidad, conocer tus pensamientos, escuchar lo que tienes para contarme y encontrar nuevas razones para admirarte. No necesitas hacer algo extraordinario para llamar mi atención; muchas veces basta con que seas tú misma. Porque lo que realmente hace especial a una mujer no es solamente lo que se ve, sino todo aquello que transmite con su forma de ser. Y créeme, hay muchas cosas en ti que merecen ser apreciadas."],
+
+["Un recuerdo especial","Existen momentos que, aunque parezcan pequeños cuando suceden, terminan ocupando un espacio importante en nuestros recuerdos. A mí me pasa cuando pienso en ciertos instantes que he compartido contigo. No necesariamente fueron días extraordinarios ni ocasiones preparadas con anticipación; fueron momentos sencillos en los que tu presencia hizo que todo tuviera un significado diferente.|A veces quisiera detener el tiempo precisamente en esos instantes, quedarme un poquito más en una conversación, prolongar una sonrisa o disfrutar sin prisa de tu compañía. Quizás no siempre encuentres la manera de darte cuenta de lo que provocas en mí, pero hay momentos en los que tu presencia consigue regalarme una tranquilidad difícil de describir. Y si algún día me preguntaran qué recuerdos quisiera conservar durante mucho tiempo, seguramente entre ellos estarían esos pequeños momentos en los que tuve la dicha de compartir contigo."],
+
+["Las razones por las que eres importante","Eres importante para mí por muchas razones, y no quisiera reducirlas a unas cuantas palabras. Me gusta la mujer que eres, la manera en que enfrentas tus días, tus ideas, tus ocurrencias y hasta esas pequeñas particularidades que forman parte de tu personalidad. Cada detalle me permite conocerte un poco más y comprender que detrás de una sonrisa existe una historia, detrás de cada decisión hay motivos y detrás de tu manera de ser hay una esencia que merece respeto.|Me importa que te sientas valorada, que nunca tengas que fingir ser alguien diferente para agradar y que puedas mostrarte tal como eres. No deseo que cambies tu forma de ser para cumplir expectativas ajenas. Al contrario, quiero que sigas conservando aquello que te hace única. Tenerte presente en mi vida es algo que agradezco, porque has conseguido convertirte en alguien cuya felicidad también me interesa y cuyo bienestar deseo sinceramente."],
+
+["Una carta para hacerte sonreír","Hoy quiero pedirte algo muy sencillo: regálate una sonrisa. Sí, aunque estés ocupada, aunque tengas muchas cosas pendientes o aunque el día no haya salido exactamente como esperabas. Haz una pequeña pausa, respira profundamente y recuerda que no todo tiene que resolverse en un solo momento. También mereces descansar, disfrutar y permitirte esos instantes en los que no tienes que preocuparte por nada.|Y si todavía no has sonreído, voy a intentarlo de otra manera: imagina que estoy frente a ti, mirándote con una sonrisa y diciéndote que tienes una manera muy bonita de iluminar cualquier conversación. No sé si estas palabras conseguirán sacarte una carcajada, pero me gustaría que al menos te dejaran una expresión dulce en el rostro. Porque si hay algo que deseo para ti, es que nunca te falten razones para sonreír y personas que sepan apreciar esa sonrisa tan tuya."],
+
+["Lo mucho que disfruto tu compañía","Hay personas con las que uno necesita preparar grandes planes para pasar un buen momento, y hay otras con las que hasta una conversación sencilla resulta suficiente. Tú perteneces a ese segundo grupo. Me gusta compartir contigo esos ratos en los que podemos hablar de cualquier cosa, reírnos por alguna ocurrencia o simplemente disfrutar de la tranquilidad de estar presentes.|No siempre hacen falta lugares especiales, regalos costosos ni acontecimientos extraordinarios para construir recuerdos bonitos. A veces basta con caminar juntos, compartir algo de comer, escuchar una historia o intercambiar unas palabras al final del día. Esas cosas tienen un valor que no se puede medir fácilmente. Quiero que sepas que disfruto tu compañía, que me agrada tenerte cerca y que cada oportunidad de compartir contigo se convierte en un motivo más para agradecer que formes parte de mis días."],
+
+["Una promesa sincera","No quiero llenarte de promesas bonitas que después se queden solamente en palabras. Prefiero hablarte con sinceridad y decirte que, si algún día necesitas ser escuchada, quiero tener la disposición de prestarte atención. Si atraviesas un momento complicado, deseo poder ofrecerte mi apoyo. Y si tienes una alegría que compartir, me gustaría ser una de esas personas con las que puedas celebrarla.|Sé que ninguna relación está libre de diferencias, días difíciles o momentos en los que las palabras no salen como uno quisiera. Por eso, más que prometerte una historia perfecta, quiero valorar la importancia del respeto, la paciencia y la comunicación. Mereces un cariño que no te haga sentir insegura, que respete tus sentimientos y que se demuestre también en los pequeños actos. Esa es la clase de intención que quiero mantener contigo: sincera, consciente y respaldada por hechos."],
+
+["Lo que admiro de ti","Hay cualidades tuyas que merecen ser reconocidas, incluso en esos días en los que quizás tú misma no consigues verlas. Admiro tu capacidad de seguir adelante, la fuerza que encuentras para enfrentar tus responsabilidades y esa manera particular que tienes de afrontar las situaciones que se presentan en tu camino. Sé que no todos los días son fáciles y que muchas veces una sonrisa puede esconder preocupaciones que los demás no alcanzan a conocer.|También admiro tu personalidad, tus pensamientos, tus sentimientos y la mujer que has construido a través de tus experiencias. No tienes que demostrarle constantemente al mundo lo valiosa que eres. Tu valor no depende de la opinión de nadie ni de la aprobación que recibas. Ojalá nunca olvides que mereces respeto, tranquilidad y oportunidades para cumplir cada uno de tus sueños. Me gusta conocerte y descubrir esas cualidades que hacen que mi admiración por ti siga creciendo."],
+
+["Un mensaje para un día difícil","Si hoy estás pasando por un día complicado, quisiera que te tomaras un momento para recordar que no tienes que poder con todo tú sola. No tienes que mostrarte fuerte a cada instante ni fingir que nada te afecta cuando por dentro necesitas descansar. También tienes derecho a sentirte cansada, a tener dudas, a guardar silencio y a reconocer que algunas situaciones necesitan tiempo para encontrar una solución.|Quisiera que estas palabras te acompañaran como un pequeño abrazo en la distancia. Respira, date un respiro y no seas demasiado dura contigo misma. Has superado momentos que seguramente alguna vez parecieron difíciles, y eso habla de la fortaleza que llevas dentro. Deseo que mañana encuentres un motivo nuevo para recuperar la ilusión y que nunca te falte alguien dispuesto a escucharte sin juzgarte. Y si hoy nadie te lo ha dicho, quiero recordarte que eres una mujer valiosa y que mereces días mucho más tranquilos."],
+
+["Cómo haces especiales los días comunes","Es curioso cómo algunas personas consiguen cambiar el ánimo de un día sin proponérselo. A veces basta con recibir un mensaje tuyo, saber cómo te encuentras o leer algo que me cuentas para que una jornada común adquiera un matiz diferente. No necesitas preparar una sorpresa ni buscar palabras extraordinarias; muchas veces tu manera espontánea de conversar es suficiente para regalarme un momento agradable.|Me gusta esa sensación de encontrar algo bonito en medio de la rutina. Entre las responsabilidades, el trabajo y tantas cosas que ocupan nuestros días, aparece una conversación contigo y todo parece detenerse por un instante. Quizás para ti sea solamente un mensaje más, pero para mí puede convertirse en uno de esos detalles que terminan sacándome una sonrisa. Por eso quiero agradecerte por ser parte de esos pequeños momentos que hacen que mis días tengan algo especial."],
+
+["Un recuerdo que quisiera repetir","Si pudiera escoger algunos momentos para volver a vivirlos, elegiría aquellos en los que el tiempo parecía avanzar un poquito más despacio. Esos ratos en los que no había necesidad de apresurarse, en los que una conversación podía extenderse sin que nos diéramos cuenta y en los que lo importante era simplemente disfrutar de la compañía.|Hay recuerdos que uno quisiera conservar intactos, no porque hayan sido perfectos, sino porque tuvieron algo que los hizo especiales. Y cuando pienso en ti, me descubro deseando que todavía nos queden muchos momentos por compartir. Me gustaría volver a escucharte reír, descubrir nuevas historias de tu vida y crear recuerdos que algún día podamos mencionar con una sonrisa. Lo bonito no tiene por qué quedarse en el pasado; también podemos encontrar nuevas razones para disfrutar el presente y esperar con ilusión lo que todavía está por venir."],
+
+["Las cosas que todavía quiero vivir contigo","Todavía hay muchas experiencias que me gustaría compartir contigo. Me ilusiona pensar en una salida espontánea, en conocer algún lugar nuevo, en disfrutar de una tarde sin mirar constantemente el reloj o en tener una conversación tan agradable que terminemos olvidándonos de la hora. También imagino fotografías que quizá no salgan perfectas, pequeñas aventuras y momentos que se conviertan en recuerdos nuestros.|No se trata de tener una vida llena de lujos ni de hacer cosas extraordinarias para demostrar cariño. Me atrae mucho más la idea de compartir lo sencillo, de aprender algo nuevo juntos y de descubrir qué otras experiencias nos puede regalar la vida. Quiero seguir conociendo tus gustos, escuchar tus sueños y saber qué lugares te gustaría visitar. Porque cuando alguien despierta una ilusión bonita, hasta los planes más sencillos comienzan a tener un significado especial."],
+
+["Una carta llena de gratitud","Hoy quiero detenerme un momento para darte las gracias. Gracias por cada conversación que has compartido conmigo, por los ratos en los que me has permitido conocer un poco más de ti y por esos detalles que quizás haces sin imaginar cuánto pueden significar para otra persona. Agradezco tu tiempo, tu atención y la oportunidad de coincidir contigo en medio de tantas personas que pasan por nuestros caminos.|No doy por sentado esos pequeños gestos, porque sé que nadie está obligado a regalar su tiempo ni a compartir sus pensamientos. Por eso valoro cada momento en el que eliges conversar conmigo y cada ocasión en la que me permites formar parte de tu día. Quizás no siempre encuentre las palabras exactas para expresarlo, pero quiero que sepas que aprecio lo que eres y la manera en que has llegado a ocupar un lugar especial en mis pensamientos. Gracias por ser tú, con tus virtudes, tus sueños y esa esencia que te distingue."],
+
+["Lo que significa tenerte en mi vida","Tenerte presente en mi vida significa contar con una persona cuya existencia me produce alegría. Significa encontrar motivos para sonreír al recordar una conversación, sentir curiosidad por saber cómo estuvo tu día y desear que las cosas te salgan bien. Son sentimientos que quizá parecen sencillos, pero que tienen un valor importante cuando nacen de manera sincera.|Me gusta saber que existes, que tienes tus propios sueños, tus proyectos y una historia que continúa escribiéndose cada día. No quiero que pienses que tu importancia depende únicamente de lo que puedas ofrecerme; me interesa tu bienestar, tu tranquilidad y que puedas sentirte orgullosa de la mujer que eres. Tenerte en mi vida es una oportunidad que valoro, y espero que siempre puedas encontrar en mí una persona con quien hablar con confianza, compartir una sonrisa y sentirte respetada."],
+
+["Para recordarte cuánto te quiero","Hoy no quiero esconder mis sentimientos detrás de demasiados adornos. Quiero decirte algo de manera clara y sincera: te quiero. Te quiero por la mujer que eres, por tu personalidad, por la manera en que has conseguido despertar en mí sentimientos tan bonitos y por esos detalles tuyos que se han vuelto parte de mis pensamientos cotidianos.|Te quiero en los días en los que todo parece salir bien y también en aquellos en los que las preocupaciones ocupan más espacio del que deberían. No significa que espere que siempre estés de buen ánimo ni que tengas que ser perfecta. Me gusta que seas humana, que tengas tus propios tiempos, tus emociones y tus maneras de ver la vida. Si alguna vez dudas del cariño que te tengo, vuelve a estas palabras y recuerda que fueron escritas pensando en ti, con la intención de hacerte sentir querida y apreciada."],
+
+["Una pequeña confesión de amor","Voy a confesarte algo que quizás no te digo con tanta frecuencia: en ocasiones me encuentro recordando nuestras conversaciones y termino sonriendo sin darme cuenta. Hay palabras tuyas que se me quedan dando vueltas en la cabeza, pequeños detalles que recuerdo durante el día y momentos que vuelven a mi memoria justo cuando menos los espero. Parece increíble cómo una persona puede hacerse presente incluso cuando no está físicamente cerca.|También confieso que a veces quisiera encontrar una manera más bonita de expresarte todo lo que siento, porque hay emociones que no siempre caben en un mensaje. Me gusta saber de ti, me ilusiona recibir una palabra tuya y disfruto cada oportunidad de acercarme un poquito más a tu mundo. No escribo esto para impresionarte, sino porque quiero ser sincero contigo. Has despertado en mí un cariño que crece con el tiempo, y me alegra poder reconocerlo sin tener que esconderlo."],
+
+["Un deseo para nuestro futuro","Cuando pienso en el futuro, no imagino una historia en la que todo sea perfecto, porque sé que la vida tiene sus propios caminos y que cada etapa trae experiencias diferentes. Lo que sí deseo es que nunca nos falten las ganas de conversar, la disposición de comprendernos y el respeto necesario para cuidar aquello que sea importante para ambos. Me gustaría que cada paso que demos esté acompañado de sinceridad y de decisiones que nos permitan crecer.|Deseo que podamos celebrar nuestras alegrías, apoyarnos cuando las cosas se compliquen y seguir descubriendo nuevas razones para sonreír. También quiero que nunca pierdas tus sueños ni esa independencia que te permite construir tu propio camino. Me gustaría verte cumplir cada una de tus metas y saber que tienes a alguien que se alegra sinceramente por tus logros. Si la vida nos permite compartir muchos capítulos más, quisiera que estén llenos de momentos honestos, cariño y recuerdos que valga la pena conservar."],
+
+["Los abrazos y la tranquilidad","Hay abrazos que tienen una manera especial de hacer que el mundo parezca menos complicado. No necesitan explicaciones ni palabras demasiado elaboradas; simplemente llegan en el momento indicado y transmiten una tranquilidad que cuesta encontrar en otros lugares. Cuando pienso en los tuyos, recuerdo esa sensación de cercanía que hace que uno quiera quedarse un poquito más.|Si pudiera guardar un instante para volver a él cuando los días fueran difíciles, seguramente escogería uno de esos abrazos. Me gustaría que siempre supieras que mereces recibir cariño sin tener que pedirlo constantemente, sentirte protegida sin perder tu libertad y encontrar tranquilidad en las personas que te rodean. Ojalá la vida te regale muchos abrazos sinceros, de esos que no llevan prisa y que consiguen decir con un gesto todo aquello que a veces las palabras no pueden expresar."],
+
+["Lo especial que eres para mí","Quiero que sepas que no te considero una persona más entre tantas que puedo conocer. Hay algo en tu manera de ser que ha conseguido distinguirte y hacer que te recuerde con un cariño particular. Me gusta tu forma de pensar, la manera en que te expresas y esos pequeños rasgos de tu personalidad que voy descubriendo poco a poco. No necesito compararte con nadie para reconocer que tienes un lugar especial en mis pensamientos.|Para mí eres una mujer que merece ser escuchada, respetada, valorada y querida por lo que realmente es. No quisiera que alguna vez sintieras que debes cambiar tu esencia para recibir cariño. Me gusta conocerte tal como eres, con tus días buenos, tus preocupaciones, tus ilusiones y hasta esas pequeñas manías que te hacen diferente. Si estas cartas consiguen recordarte algo, quiero que sea precisamente esto: hay muchas razones para apreciar a la mujer que eres, y yo encuentro nuevas razones cada vez que tengo la oportunidad de conocerte un poco más."],
+
+["Un mensaje lleno de ilusión","Ya se acerca la Navidad y hay algo especial en esta época que invita a recordar, agradecer y mirar hacia adelante con esperanza. Las luces, las canciones, los detalles y el ambiente de estas fechas hacen que uno vuelva a sentir esa ilusión que tenía cuando era niño. Pero este año hay algo que hace que diciembre tenga un significado todavía más bonito para mí: la oportunidad de dedicarte estas palabras y hacerte parte de esta pequeña sorpresa.|Me ilusiona pensar en los momentos que todavía podemos compartir, en las conversaciones que nos esperan y en la posibilidad de crear recuerdos que permanezcan con nosotros después de que terminen las fiestas. No sé exactamente qué nos traerá el futuro, pero deseo que esta temporada te encuentre rodeada de tranquilidad, cariño y personas que te hagan bien. Y si alguna de estas cartas consigue sacarte una sonrisa, sentiré que todo el tiempo dedicado a prepararlas ha valido la pena."],
+
+["Todo lo que agradezco de nuestra historia","Cuando miro hacia atrás y pienso en lo que hemos compartido, encuentro muchos detalles que agradezco. Recuerdo las primeras conversaciones, las preguntas que nos permitieron conocernos, las risas que aparecieron sin planearlas y esos momentos en los que descubrimos algo nuevo el uno del otro. Cada experiencia tiene su propio valor, porque de alguna manera ha contribuido a construir los recuerdos que hoy puedo guardar con cariño.|También entiendo que ninguna historia está hecha únicamente de momentos perfectos. A veces hay diferencias, silencios o situaciones que nos enseñan a comprender mejor a la otra persona. Lo importante es saber valorar lo vivido y reconocer lo que cada experiencia nos deja. Me alegra que nuestros caminos hayan coincidido y que exista una historia que pueda recordar con una sonrisa. Gracias por cada instante compartido, por las palabras que me has regalado y por permitirme conocer un poquito más de la mujer que eres."],
+ 
+["Para recordarte que eres amada","Quiero que leas esta carta despacio, porque hay algo que deseo que nunca olvides: eres una mujer digna de amor, respeto y consideración. No necesitas alcanzar todas tus metas, resolver cada problema ni tener siempre una sonrisa para merecer cariño. Tu valor no cambia cuando tienes un día difícil, cuando cometes un error o cuando necesitas detenerte para recuperar fuerzas. Eres valiosa simplemente por ser quien eres.|Ojalá nunca permitas que las circunstancias te hagan pensar lo contrario. Mereces que te hablen con sinceridad, que respeten tus decisiones, que escuchen tus sentimientos y que te demuestren con hechos lo importante que eres. Yo quiero que sepas que te tengo un cariño profundo y que deseo verte feliz, tranquila y orgullosa de cada paso que das. Nunca dudes de que mereces cosas bonitas, porque una mujer como tú no debería conformarse con menos de lo que le hace bien al corazón."],
+  
+["Una carta para Nochebuena","Llegó Nochebuena, una de esas fechas que nos invitan a mirar el camino recorrido y agradecer por las personas que han formado parte de nuestros días. Esta noche quiero dedicarte unas palabras especiales, porque me alegra que estés presente en mis pensamientos y porque no quería dejar pasar una ocasión tan bonita sin recordarte el cariño que te tengo. Gracias por las conversaciones, por los momentos compartidos y por cada detalle que ha hecho más agradable este año.|Deseo que esta noche encuentres motivos para sentirte feliz, que tu hogar esté lleno de paz y que tu corazón pueda descansar de cualquier preocupación. Que recibas abrazos sinceros, palabras bonitas y todo ese cariño que mereces. Si pudiera pedir algo para ti, pediría que nunca te falten salud, tranquilidad y fuerzas para seguir construyendo tus sueños. Y aunque no siempre pueda estar cerca para decírtelo personalmente, quiero que sepas que te deseo una Nochebuena preciosa y que hay alguien que piensa en ti con muchísimo cariño."],
+  
+  ["Feliz Navidad","Hemos llegado al último sobre de este calendario. Veinticinco días, veinticinco cartas y muchas palabras que fui reuniendo con la intención de regalarte algo diferente durante diciembre. Cada una tuvo su propio motivo, pero todas nacieron de un mismo sentimiento: las ganas de hacerte saber lo especial que eres para mí. Espero que al abrirlas hayas encontrado más que frases bonitas; espero que hayas sentido la dedicación, el tiempo y el cariño que puse en cada una.|Hoy quiero agradecerte por existir, por ser esa mujer con una esencia propia y por todos esos pequeños detalles que me han permitido conocerte y apreciarte. Deseo que esta Navidad te regale momentos inolvidables, abrazos que te hagan sentir querida y razones suficientes para mirar el futuro con ilusión. Que nunca te falten fuerzas para perseguir tus sueños ni personas que sepan valorar tu corazón.|Mi deseo es que la vida te trate con dulzura, que encuentres tranquilidad en tus días y que cada nuevo comienzo venga acompañado de oportunidades para ser feliz. Si algo quisiera que conservaras de estas veinticinco cartas, es la certeza de que fueron escritas pensando en ti, con sinceridad y con un cariño que no necesitó una fecha especial para expresarse.|Feliz Navidad, hermosa. Que esta noche sea tan bonita como la sonrisa que tantas veces has conseguido despertar en mí. Y recuerda que, aunque hoy terminemos de abrir estos sobres, todavía quedan muchas palabras, momentos y detalles bonitos por compartir."]
+];
+
+/* ===== ESTADO Y ALMACENAMIENTO ===== */
+const $ = s => document.querySelector(s);
+const store = {
+get(k,d){
+try{
+const v=localStorage.getItem(k);
+return v ? JSON.parse(v) : d;
+}catch(e){return d;}
+},
+set(k,v){
+try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}
+}
+};
+
+const anioCalendario = new Date().getFullYear();
+const claveAbiertos = `adv_open_${anioCalendario}`;
+
+let opened = new Set(
+  store.get(claveAbiertos,[])
+    .filter(n=>Number.isInteger(n)&&n>=1&&n<=25)
+);
+  let sfxOn = true;
+let musicOn = false;
+  let musicStarted = false;
+
+function startMusic(){
+if(musicStarted)return;
+
+musicStarted=true;
+musicOn=true;
+
+const btn=$("#bMusic");
+btn.setAttribute("aria-pressed","true");
+
+ctx();
+step=0;
+music();
+}
+const DECO=["♥","★","❀","❄","✦"];
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ===== SOBRES ===== */
+function envHTML(n,peekText=""){
+const big=n===25;
+return `
+<div class="env ${big?"vg":"v"+(n%5)}">
+<div class="back"></div>
+<div class="peek">${peekText}</div>
+<div class="front"></div>
+<div class="flap"></div>
+<div class="seal">${big?"♥":DECO[(n+2)%5]}</div>
+<div class="num">${n}</div>
+${big?"":`<div class="deco">${DECO[n%5]}</div>`}
+<div class="tick">✓</div>
+</div>`;
+}
+
+function sobresDisponibles(){
+  const hoy = new Date();
+
+  if(hoy.getMonth() !== 11) return 0;
+
+  return Math.min(hoy.getDate(),25);
+}
+
+function render(){
+  const g=$("#grid");
+  const disponibles=sobresDisponibles();
+
+  g.innerHTML="";
+
+  for(let n=1;n<=25;n++){
+    const b=document.createElement("button");
+    const bloqueado=n>disponibles;
+
+    b.type="button";
+    b.disabled=bloqueado;
+
+    b.className=
+      "slot"+
+      (n===25?" big":"")+
+      (opened.has(n)?" done":"")+
+      (bloqueado?" locked":"");
+
+    b.setAttribute(
+      "aria-label",
+      bloqueado
+        ? `Sobre del ${n} de diciembre, bloqueado`
+        : `Sobre del ${n} de diciembre${opened.has(n)?", abierto":""}`
+    );
+
+    b.innerHTML=envHTML(n);
+
+    b.addEventListener("click",()=>openLetter(n));
+
+    g.appendChild(b);
+  }
+
+  $("#count").textContent=
+    disponibles===0
+      ? "Los sobres se habilitarán a partir del 1 de diciembre."
+      : `Hoy puedes abrir hasta el sobre ${disponibles} de diciembre.`;
+
+  $("#pbar").style.width=(opened.size/25*100)+"%";
+
+  $("#ptxt").textContent=
+    `Has abierto ${opened.size} de 25 cartas`;
+}
+
+/* ===== APERTURA DE CARTAS ===== */
+let timers=[];
+
+function openLetter(n){
+if(n<1||n>25||n>sobresDisponibles())return;
+
+startMusic();
+sfx();
+
+const [t,txt]=CARTAS[n-1];
+const st=$("#stage"),L=$("#letter"),ov=$("#ov");
+
+st.className="";
+L.className="";
+st.innerHTML=envHTML(n,"♥");
+ov.classList.add("on");
+
+$("#ld").textContent=`${n} de diciembre`;
+$("#lt").textContent=t;
+
+const lb=$("#lb");
+lb.innerHTML="";
+txt.split("|").forEach((p,i,a)=>{
+const e=document.createElement("p");
+e.textContent=p;
+e.className="tp"+(n===25&&i===a.length-1?" final":"");
+lb.appendChild(e);
+});
+
+$("#ls").textContent=n===25?`Siempre tuyo, ${DE}`:`Para ${PARA}, con cariño · ${DE}`;
+
+const env=st.firstElementChild;
+const k=reduce?0.1:1;
+
+timers.forEach(clearTimeout);
+timers=[
+setTimeout(()=>env.classList.add("open"),250*k),
+setTimeout(()=>{env.classList.add("rise");chime();},900*k),
+setTimeout(()=>{
+st.classList.add("gone");
+L.className="show"+(n===25?" xmas":"");
+burst(n===25?26:10);
+},2000*k)
+];
+
+opened.add(n);
+store.set(claveAbiertos,[...opened]);
+}
+
+function closeLetter(){
+timers.forEach(clearTimeout);
+$("#ov").classList.remove("on");
+$("#letter").className="";
+$("#stage").className="";
+render();
+}
+
+$("#x").addEventListener("click",closeLetter);
+$("#ov").addEventListener("click",e=>{
+if(e.target.id==="ov")closeLetter();
+});
+window.addEventListener("keydown",e=>{
+if(e.key==="Escape" && $("#ov").classList.contains("on"))closeLetter();
+});
+
+/* ===== PARTÍCULAS ===== */
+function particle(ch,up,col){
+if(reduce)return;
+const p=document.createElement("span");
+p.className="p"+(up?" up":"");
+p.textContent=ch;
+p.style.left=Math.random()*100+"vw";
+p.style.fontSize=(10+Math.random()*16)+"px";
+p.style.color=col;
+p.style.animationDuration=(7+Math.random()*7)+"s";
+$("#fx").appendChild(p);
+setTimeout(()=>p.remove(),15000);
+}
+
+setInterval(()=>{
+if(!document.hidden)particle("♥",true,"#e9aeb9");
+},1500);
+
+setInterval(()=>{
+if(!document.hidden)particle(Math.random()<.5?"❄":"✦",false,Math.random()<.5?"#fff":"#c9a24b");
+},900);
+
+function burst(n){
+for(let i=0;i<n;i++){
+setTimeout(()=>particle(i%3?"♥":"✦",true,i%3?"#e9aeb9":"#c9a24b"),i*90);
+}
+}
+
+/* ===== AUDIO SINTETIZADO ===== */
+let ac,master;
+
+function ctx(){
+if(!ac){
+const A=window.AudioContext||window.webkitAudioContext;
+if(!A)return null;
+ac=new A();
+master=ac.createGain();
+master.gain.value=.9;
+master.connect(ac.destination);
+}
+if(ac.state==="suspended")ac.resume();
+return ac;
+}
+
+function note(f,d,v,type="triangle",when=0){
+const a=ctx();
+if(!a)return;
+const t=a.currentTime+when;
+const o=a.createOscillator();
+const g=a.createGain();
+o.type=type;
+o.frequency.value=f;
+g.gain.setValueAtTime(.0001,t);
+g.gain.exponentialRampToValueAtTime(v,t+.02);
+g.gain.exponentialRampToValueAtTime(.0001,t+d);
+o.connect(g);
+g.connect(master);
+o.start(t);
+o.stop(t+d+.05);
+}
+
+function sfx(){
+if(!sfxOn)return;
+const a=ctx();
+if(!a)return;
+const len=Math.floor(a.sampleRate*.35);
+const buf=a.createBuffer(1,len,a.sampleRate);
+const d=buf.getChannelData(0);
+for(let i=0;i<len;i++){
+d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);
+}
+const s=a.createBufferSource();
+const f=a.createBiquadFilter();
+const g=a.createGain();
+s.buffer=buf;
+f.type="bandpass";
+f.frequency.value=2400;
+g.gain.value=.12;
+s.connect(f);
+f.connect(g);
+g.connect(master);
+s.start();
+}
+
+function chime(){
+if(!sfxOn)return;
+[880,1108.7,1318.5].forEach((f,i)=>note(f,1.2,.07,"sine",i*.14));
+}
+
+const musicaNavidena = new Audio("https://github.com/yaders643-prog/M-sica-amor./raw/c3a688af05011a29be2656c4c2e53fe802fa1ce4/Golden-Bronw.mp3");
+
+musicaNavidena.loop = true;
+musicaNavidena.volume = 0.35;
+
+function music(){
+  if(!musicOn)return;
+
+  musicaNavidena.play().catch(error=>{
+    console.log("Toca nuevamente para reproducir la música.");
+  });
+}
+
+function stopMusic(){
+  musicaNavidena.pause();
+}
+
+$("#bMusic").addEventListener("click",e=>{
+  musicOn=!musicOn;
+
+  e.currentTarget.setAttribute(
+    "aria-pressed",
+    String(musicOn)
+  );
+
+  if(musicOn){
+    music();
+  }else{
+    stopMusic();
+  }
+});
+$("#bSfx").setAttribute("aria-pressed",String(sfxOn));
+
+/* ===== INICIAR CALENDARIO ===== */
+render();
+
+</script>
+</body>
+</html>
