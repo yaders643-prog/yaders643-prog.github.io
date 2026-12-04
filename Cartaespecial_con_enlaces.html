@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+  
+           <!-- Título -->
+    <title>Yader - Sánchez</title>
+
+    <!-- Imagen del Favicon -->
+    <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/yaders643-prog/favicons/1e55d8b47274b6f7d8a3b609d985a6d6ce22f383/IMG-20261125-WA1292.jpg">
+
+
+    <!-- Autor -->
+    <meta name="author" content="Yader Sanchez">
+    <meta name="copyright" content="Todos los derechos reservados Yader Sanchez">
+
+    <!-- Open Graph (Facebook / WhatsApp) -->
+ <meta property="og:title" content="25 cartas de amor para ti ❤️🎄">
+
+<meta property="og:description" content="Una invitación hecha de luna, estrellas y cariño. Una pequeña historia creada para compartir momentos especiales, descubrir sorpresas, imaginar una cita juntos y guardar recuerdos bonitos. Abre esta invitación y descubre todo lo que mi corazón quiere compartir contigo. ❤️🌙✨">
+ 
+  <!-- Imagen arriba en la descripcion -->
+    <meta property="og:image" content="https://raw.githubusercontent.com/yaders643-prog/imagenes-web/refs/heads/main/Oye%20mi%20amor%20%F0%9F%AB%A3%F0%9F%A5%BA%20_fypreels%E3%82%B7%E3%82%9A%20_fypage(JPG)_1.jpg">
+
+    <!-- Links del archivo/Nombre-->
+    <meta property="og:url" content="https://yaders643-prog.github.io/Galaxia.html">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+
+ <!-- Aquí seguiría tu CSS o scripts -->
+
+  <!-- Fuentes opcionales (si no hay internet se usan las alternativas locales) -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Nunito:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* ===== VARIABLES ===== */
+:root{--noche:#100b20;--morado:#28152f;--ceniza:#eadce8;--luna:#f5d7ef;--naranja:#f2b6c9;--rosa:#d66b91;
+--tit:'Playfair Display',Georgia,serif;--cuerpo:'Nunito',Arial,sans-serif;--mano:'Great Vibes','Segoe Script','Brush Script MT',cursive}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% 0,#56304f 0,var(--morado) 45%,var(--noche) 100%) fixed;color:var(--ceniza);font:1.15rem/1.6 var(--cuerpo);overflow-x:hidden;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
+h1,h2,h3{font-family:var(--tit);font-weight:400;color:#fff0f6;text-shadow:0 0 18px rgba(242,182,201,.45);line-height:1.1}
+h1{font-size:clamp(2.2rem,7vw,4.6rem)}h2{font-size:clamp(1.8rem,5vw,3rem);margin-bottom:.8rem}h3{font-size:1.6rem}
+/* ===== FONDO GLOBAL: luna, niebla, suelo ===== */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+/* Astros ilustrados en SVG: el sol queda más grande que la luna */
+.astros{position:fixed;z-index:0;top:7vh;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,48px);width:100%;pointer-events:none}
+.astros .astro-sol{display:block;width:min(30vmin,205px);height:auto;flex:0 0 auto;filter:drop-shadow(0 0 22px rgba(255,205,132,.65));animation:solBrilla 8s ease-in-out infinite alternate}
+.astros .astro-luna{display:block;width:min(17vmin,112px);height:auto;flex:0 0 auto;filter:drop-shadow(0 0 18px rgba(196,207,255,.65));animation:lunaBrilla 7s ease-in-out infinite alternate}
+@keyframes solBrilla{to{filter:brightness(1.12) drop-shadow(0 0 30px rgba(255,205,132,.8))}}
+@keyframes lunaBrilla{to{filter:brightness(1.1) drop-shadow(0 0 24px rgba(196,207,255,.8))}}
+.fog{position:fixed;left:-50%;width:200%;height:40vh;bottom:0;z-index:2;pointer-events:none;opacity:.35;
+background:radial-gradient(ellipse at 20% 60%,#9aa6d8 0,transparent 45%),radial-gradient(ellipse at 70% 70%,#8a7fc0 0,transparent 40%);animation:niebla 38s linear infinite alternate}
+.fog.f2{bottom:-4vh;opacity:.25;animation-duration:55s;animation-direction:alternate-reverse}
+@keyframes niebla{to{transform:translateX(25%)}}
+#suelo{position:fixed;left:0;bottom:0;width:100%;height:38vh;z-index:2;pointer-events:none}
+.vent{animation:parpadeo 3.5s infinite alternate}
+@keyframes parpadeo{0%,60%{opacity:1}70%{opacity:.55}100%{opacity:.95}}
+/* ===== BARRA SUPERIOR ===== */
+#barra{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.5rem .8rem;background:linear-gradient(rgba(5,6,18,.9),rgba(5,6,18,0))}
+#barra .b{background:rgba(50,22,48,.8);border:1px solid #9b5476;border-radius:999px;padding:.25rem .9rem;font-size:.95rem;cursor:pointer;transition:.3s}
+#barra .b:hover{border-color:#ffd3df;box-shadow:0 0 14px rgba(242,182,201,.45)}
+#cuenta{font-size:.95rem;color:#ffdce8;text-align:center}
+/* ===== SECCIONES ===== */
+.sec{display:none;min-height:100vh;padding:5rem 1rem 14vh;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:5}
+.sec.on{display:flex;animation:entra 1s ease both}
+@keyframes entra{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
+.sec p,.sec h1,.sec h2{text-shadow:0 2px 10px #000}
+.panel{background:rgba(44,20,46,.78);border:1px solid #8b5478;border-radius:14px 14px 30px 14px;padding:1.4rem;backdrop-filter:blur(3px);max-width:760px;width:100%}
+.btn{font-family:var(--tit);font-size:1.35rem;letter-spacing:.04em;background:linear-gradient(#a94f78,#612d59);color:#fff0f6;border:1px solid #f4b8ce;border-radius:999px;padding:.55rem 1.7rem;cursor:pointer;transition:.3s;margin:.4rem}
+.btn:hover{box-shadow:0 0 24px rgba(242,182,201,.6);transform:translateY(-3px)}
+.btn.suave{border-color:#6a5a9a;color:var(--ceniza)}
+.fila{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-top:1rem}
+.sub{font-family:var(--mano);font-size:1.7rem;color:#ffdce8}
+/* ===== 1 PORTADA ===== */
+#s1 h1{margin-top:2vh}
+.env{position:relative;width:min(320px,80vw);height:210px;margin:2rem auto 1rem;perspective:900px}
+.env .back,.env .front,.env .paper,.env .flap{position:absolute}
+.env .back{inset:0;background:#754363;border:2px solid #d58aa9;border-radius:6px;z-index:0}
+.env .paper{left:8%;right:8%;top:8%;height:80%;background:#e9dcc0;border-radius:4px;z-index:1;transition:transform 1.1s .6s;display:grid;place-items:center;color:#5b0f2e;font:1.6rem var(--mano)}
+.env .front{inset:0;background:linear-gradient(135deg,#a85d83,#63345f);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2}
+.env .flap{left:0;right:0;top:0;height:58%;background:#b36b91;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;z-index:3}
+.env .sello{position:absolute;left:50%;top:48%;width:48px;margin-left:-24px;z-index:4;transition:opacity .4s;filter:drop-shadow(0 0 8px #f2a7c4);animation:latido 1.6s infinite}
+@keyframes latido{50%{transform:scale(1.15)}}
+.env.open .flap{transform:rotateX(180deg);z-index:0}.env.open .sello{opacity:0}.env.open .paper{transform:translateY(-62%)}
+/* ===== 2 CARTA ===== */
+#carta{font-family:var(--mano);font-size:clamp(1.5rem,4.2vw,2rem);line-height:1.5;color:#000000;background:linear-gradient(#fff0e8,#f4d9e3);padding:2rem 1.6rem;border-radius:6px;max-width:680px;width:100%;box-shadow:0 0 40px rgba(0,0,0,.7),inset 0 0 50px rgba(120,80,30,.35);text-align:left;text-shadow:none}
+
+  #carta p{margin-bottom:.9rem;text-shadow:none}
+/* ===== 3 PREGUNTA ===== */
+#pareja{width:min(320px,78vw);margin:.5rem 0;filter:drop-shadow(0 0 20px rgba(242,182,201,.55))}
+.corazones{font-size:3rem;color:#ffdce8;text-shadow:0 0 20px #f2a7c4;letter-spacing:1rem}.corazones span{color:#e985aa;display:inline-block;animation:latido 1.6s infinite}
+@keyframes flicker{40%{filter:drop-shadow(0 0 8px #f2a7c4)}}
+#siMsg{font-family:var(--tit);font-size:clamp(1.8rem,5vw,2.8rem);color:#ffdce8;min-height:3rem;margin-top:1rem}
+/* ===== 4 TARJETAS ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;width:100%;max-width:1000px;margin-top:1rem}
+.card{position:relative;background:linear-gradient(160deg,rgba(104,48,87,.9),rgba(35,17,39,.92));border:1px solid #a9688d;border-radius:18px 18px 40px 18px;padding:1.2rem .8rem;cursor:pointer;transition:.35s;overflow:hidden;text-align:center}
+.card .ic{font-size:3.2rem;display:block;filter:drop-shadow(0 0 12px rgba(242,182,201,.6));transition:.4s}
+.card b{font-family:var(--tit);font-weight:400;font-size:1.35rem;color:#fff0f6;display:block;margin:.3rem 0}
+.card small{display:block;font-size:.95rem;color:var(--ceniza)}
+.card:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--naranja);box-shadow:0 10px 30px rgba(255,138,31,.25)}
+.card:hover .ic{transform:scale(1.2) rotate(8deg);filter:drop-shadow(0 0 16px #f2a7c4)}
+.card .marca{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--naranja);color:#1b0a2a;display:none;place-items:center;font-weight:700}
+.card[aria-pressed=true]{border-color:var(--naranja);background:linear-gradient(160deg,#6a2a14,#2a0f2e);box-shadow:0 0 28px rgba(255,138,31,.45)}
+.card[aria-pressed=true] .marca{display:grid}
+/* ===== 5 UNIVERSO ===== */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;width:100%;max-width:1000px}
+.trio .panel svg{height:140px;width:auto;margin-bottom:.4rem}.romance-icon{font-size:5rem;line-height:1.5;filter:drop-shadow(0 0 14px rgba(242,182,201,.5))}
+.trio q{display:block;font-style:italic;font-size:1.1rem}
+.sec5obj{display:flex;gap:1.4rem;flex-wrap:wrap;justify-content:center;margin:1.4rem 0 .6rem}
+.obj{background:none;border:0;cursor:pointer;width:96px;transition:.4s;color:inherit;font-size:.95rem}
+.obj svg,.obj .em{width:84px;height:84px;display:block;margin:0 auto .2rem;filter:drop-shadow(0 0 12px rgba(255,138,31,.6))}
+.obj .em{font-size:3.4rem;line-height:84px}
+.obj:hover{transform:scale(1.18) rotate(-6deg)}
+#secreto{min-height:5rem;font-family:var(--mano);font-size:1.8rem;color:#ffdce8;max-width:640px}
+/* ===== 6 PREGUNTAS ===== */
+#preg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;width:100%;max-width:1000px;margin-top:1rem;align-items:start}
+.q{background:rgba(48,23,48,.88);border:1px solid #a9688d;border-radius:16px;text-align:left;overflow:hidden}
+.q>button{width:100%;background:none;border:0;padding:1rem;cursor:pointer;text-align:left;font-family:var(--tit);font-size:1.3rem;color:#fff0f6;display:flex;justify-content:space-between;gap:.5rem}
+.q>button::after{content:"🥀";transition:.4s}.q.open>button::after{transform:rotate(180deg)}
+.q .cu{display:none;padding:0 1rem 1rem}.q.open .cu{display:block;animation:entra .6s}
+.q label{display:block;padding:.15rem 0;cursor:pointer}
+.q input[type=text],.q textarea,.q select,.modal input[type=text],.modal textarea{width:100%;margin-top:.5rem;background:#241326;border:1px solid #a9688d;border-radius:8px;padding:.5rem;color:#fff0f6}
+.q input[type=checkbox],.q input[type=radio],.modal input[type=checkbox]{accent-color:var(--naranja);margin-right:.5rem}
+/* ===== 7 SORPRESA ===== */
+#escena7{position:relative;width:min(520px,94vw);height:230px;margin:1rem 0}
+.pareja-amor{position:absolute;left:50%;bottom:25px;transform:translateX(-50%);font-size:5rem;white-space:nowrap;filter:drop-shadow(0 0 14px #f2a7c4)}.pareja-amor b{font-size:2rem;color:#ffb8d1;vertical-align:top;display:inline-block;animation:latido 1.5s infinite}
+.banca{position:absolute;left:12%;right:12%;bottom:18px;height:16px;background:#43233d;border-radius:6px;box-shadow:0 0 0 2px #9b5476}
+.rosan{position:absolute;bottom:0;width:60px;filter:drop-shadow(0 0 8px #d66b91)}
+.luz{position:absolute;width:8px;height:8px;border-radius:50%;background:#ffe9a6;box-shadow:0 0 12px 4px #ffe18a;animation:flota 6s ease-in-out infinite alternate}
+@keyframes flota{to{transform:translate(18px,-40px);opacity:.3}}
+#final7 p{opacity:0;transform:translateY(10px);transition:all 2s;margin:.8rem 0}
+#final7 p.v{opacity:1;transform:none}
+#final7{max-width:660px;font-size:1.3rem}
+/* ===== MODAL Y FINAL ===== */
+#modal{position:fixed;inset:0;z-index:50;background:rgba(3,3,12,.85);display:grid;place-items:center;padding:1rem}
+.modal{background:linear-gradient(#51264b,#241326);border:1px solid var(--naranja);border-radius:18px;padding:1.6rem;max-width:560px;width:100%;max-height:88vh;overflow:auto;position:relative;box-shadow:0 0 50px rgba(255,138,31,.3);animation:entra .5s;text-align:left}
+.modal h3{margin-bottom:.6rem}.modal label{display:block;padding:.25rem 0;cursor:pointer}
+#mx{position:absolute;top:8px;right:12px;background:none;border:0;font-size:1.8rem;cursor:pointer;color:var(--ceniza)}
+.modal ul{margin:.5rem 0 1rem 1.3rem}
+#final{position:fixed;inset:0;z-index:70;background:radial-gradient(circle,#713b62,#100b20);display:flex;overflow:auto;text-align:center;padding:2rem 1rem}
+#final>div{margin:auto;width:100%;max-width:640px}
+.resumen{background:rgba(10,8,28,.92);border:1px solid var(--naranja);border-radius:16px;padding:1.2rem 1.4rem;margin:1.5rem auto;text-align:left;box-shadow:0 0 40px rgba(255,138,31,.3);font-size:1.1rem}
+.resumen h3{font-size:1.5rem;color:#ffdce8;margin:.9rem 0 .2rem}.resumen ul{margin:.2rem 0 .4rem 1.3rem}.resumen small{display:block;text-align:center;color:var(--ceniza);margin-top:.8rem}
+#final h2{font-size:clamp(1.8rem,6vw,3.4rem);max-width:820px;animation:entra 3s}
+.fx{position:fixed;bottom:-50px;z-index:80;pointer-events:none;animation:sube var(--d) ease-in forwards}
+@keyframes sube{to{transform:translate(var(--dx),-115vh) rotate(40deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:520px){.sec{padding-top:6.5rem}}
+.astros .astro-luna{flex:0 0 auto}.astros .astro-sol{flex:0 0 auto}
+#barra{justify-content:flex-start;background:linear-gradient(rgba(35,15,34,.45),transparent)}
+#s1 h1{max-width:900px}
+#escena7{margin-top:1.5rem}
+.astro-luna {
+  width: 105px;
+  height: 105px;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+}
+  /* Evitar seleccionar y copiar textos */
+* {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+  .corazon-toque {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  font-size: 24px;
+  animation: explotarCorazon 0.5s ease-out forwards;
+}
+
+@keyframes explotarCorazon {
+  0% {
+    transform: translate(0, 0) scale(.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(1.5) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== ICONOS SVG REUTILIZABLES ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="corazon" viewBox="0 0 24 24"><path d="M12 21C4 14 2 9 2 6.500A5 5 0 0 1 12 6A5 5 0 0 1 22 6.500C22 9 20 14 12 21Z"/></symbol>
+
+<symbol id="rosa" viewBox="0 0 60 110"><path d="M30 50C26 75 34 92 30 110" stroke="#1d3b2a" stroke-width="3.500" fill="none"/><ellipse cx="18" cy="82" rx="11" ry="5" fill="#1d3b2a" transform="rotate(-30 18 82)"/><ellipse cx="42" cy="70" rx="11" ry="5" fill="#1d3b2a" transform="rotate(30 42 70)"/><circle cx="30" cy="30" r="24" fill="#1a0614"/><circle cx="30" cy="30" r="17" fill="#4a0f2e"/><path d="M30 30c-8-2-8-10 0-10s10 8 4 12-14 0-14-10 8-14 16-12" fill="none" stroke="#b02a62" stroke-width="2"/></symbol>
+
+
+</defs></svg>
+
+<!-- ===== FONDO GLOBAL ===== -->
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="astros" aria-hidden="true">
+<img class="astro-sol" src="https://raw.githubusercontent.com/yaders643-prog/imagenes-web/ffb2baf8881103821df269821829dfd9b0c137da/580b585b2edbce24c47b270f.png" alt="Sol">
+<img
+  src="https://www.dropbox.com/scl/fi/t8kjehwvahd02a2kizc5g/1000064637.png?rlkey=eyyohqw9glcsb8vsf62j3iuex&st=yho5xn31&raw=1"
+  alt="Luna"
+  class="astro-luna"
+>
+
+</div>
+<div class="fog f1" aria-hidden="true"></div><div class="fog f2" aria-hidden="true"></div>
+<svg id="suelo" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 245C220 205 400 235 610 248S1030 215 1440 240V360H0z" fill="#39213d"/>
+<path d="M0 300C250 270 500 295 760 285S1200 280 1440 296V360H0z" fill="#21152b"/>
+<g fill="#d9789e" opacity=".8"><circle cx="170" cy="292" r="5"/><circle cx="185" cy="280" r="4"/><circle cx="1260" cy="295" r="5"/><circle cx="1280" cy="282" r="4"/><circle cx="420" cy="320" r="4"/><circle cx="980" cy="325" r="5"/></g>
+<g stroke="#182c25" stroke-width="4" stroke-linecap="round" fill="none"><path d="M130 360q-5-45 10-70m-10 70q15-35 28-42M1320 360q8-45-6-72m6 72q-16-34-30-42"/></g>
+</svg>
+
+<!-- ===== BARRA SUPERIOR ===== -->
+<header id="barra">
+<button class="b" id="bInicio" type="button" aria-label="Volver al inicio">♡ Inicio</button>
+
+</header>
+
+<main>
+<!-- ===== SECCIÓN 1: PORTADA MISTERIOSA ===== -->
+<section class="sec on" id="s1" data-n="1">
+<h1>ᅠ           ︎ ︎         ︎ ︎ ᅠ    ᅠ</h1>
+<p class="sub">Hay algo bonito que quiero compartir contigo</p>
+<div class="env" id="env" aria-hidden="true">
+<div class="back"></div><div class="paper">Para ti</div><div class="front"></div><div class="flap"></div>
+<svg class="sello" viewBox="0 0 24 24" fill="#0a0a14" stroke="#f2a7c4" stroke-width="1"><use href="#corazon"/></svg>
+</div>
+<button class="btn" id="abrir" type="button">Abrir mi invitación</button>
+</section>
+
+<!-- ===== SECCIÓN 2: CARTA ROMÁNTICA ===== -->
+<section class="sec" id="s2" data-n="2">
+<div id="carta" aria-live="polite"></div>
+<div class="fila">
+<button class="btn suave" id="saltaCarta" type="button">Mostrar carta completa</button>
+<button class="btn" id="cartaBtn" type="button" hidden>Continuar</button>
+</div>
+</section>
+
+<!-- ===== SECCIÓN 3: LA PREGUNTA PRINCIPAL ===== -->
+<section class="sec" id="s3" data-n="3">
+<div class="corazones" aria-hidden="true">♡ <span>♥</span> ♡</div>
+<svg id="pareja" viewBox="0 0 260 240" role="img" aria-label="Dos corazones unidos"><path d="M130 205C75 160 25 125 45 75C62 32 112 42 130 78C148 42 198 32 215 75C235 125 185 160 130 205Z" fill="#e985aa" stroke="#ffdce8" stroke-width="4"/><path d="M130 175C95 145 70 123 82 91C92 66 119 72 130 94C141 72 168 66 178 91C190 123 165 145 130 175Z" fill="#ffdce8" opacity=".85"/><path d="M130 15v22M119 26h22M52 35l7 10m-3-13-8 7M205 30l-7 12m2-15 9 6" stroke="#ffe8a8" stroke-width="4" stroke-linecap="round"/></svg>
+<h2>¿Te gustaría vivir algo bonito conmigo?</h2>
+<div class="fila">
+<button class="btn" id="si" type="button">Sí, quiero vivirlo contigo</button>
+<button class="btn suave" id="cond" type="button">Tengo una condición...</button>
+</div>
+<p id="siMsg" aria-live="polite"></p>
+<button class="btn" id="s3next" type="button" hidden>Elegir nuestra cita</button>
+</section>
+
+<!-- ===== SECCIÓN 4: ELIGE NUESTRA CITA ===== -->
+<section class="sec" id="s4" data-n="4">
+<h2>Elige nuestra cita</h2>
+<p>Toca todas las tarjetas que quieras. Puedes elegir varias.</p>
+<div class="grid" id="grid4"></div>
+<div class="fila"><button class="btn" id="plan" type="button">Preparar nuestra cita</button><button class="btn suave" id="s4next" type="button">Seguir explorando</button></div>
+<p id="planAviso" aria-live="polite" style="min-height:1.6rem;color:#ffdce8"></p>
+</section>
+
+<!-- ===== SECCIÓN 5: NUESTRO PEQUEÑO UNIVERSO DE AMOR ===== -->
+<section class="sec" id="s5" data-n="5">
+<h2>Nuestro pequeño universo de amor</h2>
+<div class="trio">
+<div class="panel"><div class="romance-icon">💑</div><q>Lo más bonito no es encontrar a alguien perfecto, sino alguien con quien todo se siente especial.</q></div><div class="panel"><div class="romance-icon">💞</div><q>Hay abrazos que dicen lo que las palabras no consiguen expresar.</q></div>
+<div class="panel"><div class="romance-icon">🌷</div><q>Encontrar a alguien especial es descubrir una razón nueva para sonreír.</q></div>
+</div>
+<p class="sub" style="margin-top:1.4rem">Toca los objetos secretos</p>
+<div class="sec5obj">
+<button class="obj" type="button" data-k="rosa"><span class="em">🌹</span>Rosa</button>
+<button class="obj" type="button" data-k="cal"><span class="em">💞</span>Un deseo</button>
+<button class="obj" type="button" data-k="est"><span class="em">✨</span>Estrella</button>
+</div>
+<p id="secreto" aria-live="polite"></p>
+<button class="btn" id="s5next" type="button">Las preguntas secretas</button>
+</section>
+
+<!-- ===== SECCIÓN 6: PREGUNTAS SECRETAS ===== -->
+<section class="sec" id="s6" data-n="6">
+<h2>Preguntas secretas</h2>
+<p>Abre cada tarjeta y responde lo que quieras.</p>
+<div id="preg"></div>
+<div class="fila"><button class="btn" id="guardar" type="button">Guardar mis respuestas</button><button class="btn suave" id="s6next" type="button">Ir al final</button></div>
+</section>
+
+<!-- ===== SECCIÓN 7: LA SORPRESA FINAL ===== -->
+<section class="sec" id="s7" data-n="7">
+<div id="escena7" role="img" aria-label="Una pareja enamorada bajo la luna y el sol entre flores">
+<span class="luz" style="left:10%;top:40%"></span><span class="luz" style="left:30%;top:20%;animation-delay:-2s"></span><span class="luz" style="left:70%;top:30%;animation-delay:-4s"></span><span class="luz" style="left:88%;top:50%;animation-delay:-1s"></span>
+<div class="banca"></div><div class="pareja-amor" aria-hidden="true"><span>💑</span><b>♥</b></div>
+<svg class="rosan" style="left:2%" viewBox="0 0 60 110"><use href="#rosa"/></svg><svg class="rosan" style="left:14%;width:46px" viewBox="0 0 60 110"><use href="#rosa"/></svg>
+<svg class="rosan" style="right:2%" viewBox="0 0 60 110"><use href="#rosa"/></svg><svg class="rosan" style="right:14%;width:46px" viewBox="0 0 60 110"><use href="#rosa"/></svg>
+
+</div>
+<button class="btn" id="mas" type="button">Hay algo más que quiero decirte...</button>
+<div id="final7" class="panel" hidden>
+<p>Entre tantas cosas bonitas que puede regalarnos la vida, hay una que me ilusiona especialmente: compartir momentos contigo.</p>
+<p>No sé si nuestro momento estará lleno de risas, abrazos, miradas o conversaciones interminables.</p>
+<p>Pero sí sé que me gustaría vivirla contigo.</p>
+<p>Esta es mi pequeña invitación, hecha de cariño, ilusión y muchas ganas de conocerte más.</p>
+<p class="sub">¿Aceptas compartir momentos bonitos conmigo?</p>
+<button class="btn" id="pacto" type="button" hidden>Nuestra cita queda pactada</button>
+</div>
+</section>
+</main>
+
+<!-- ===== VENTANA EMERGENTE ===== -->
+<div id="modal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><button id="mx" type="button" aria-label="Cerrar">×</button><div id="mbody"></div></div></div>
+
+<!-- ===== PANTALLA FINAL ===== -->
+<div id="final" hidden role="alert"><div><h2>Fin de esta invitación... quizás el comienzo de algo bonito</h2><div id="resumen" class="resumen"></div><p class="sub">📸 Tómale una captura de pantalla a este resumen y envíamela</p><button class="btn" id="fin" type="button" style="margin-top:2rem">Volver al inicio</button></div></div>
+
+<script>
+
+document.addEventListener('pointerdown', function(e) {
+  const corazones = ['❤️', '💗', '💖', '💕', '💘'];
+
+  for (let i = 0; i < 12; i++) {
+    const corazon = document.createElement('span');
+
+    corazon.className = 'corazon-toque';
+    corazon.textContent =
+      corazones[Math.floor(Math.random() * corazones.length)];
+
+    corazon.style.left = e.clientX + 'px';
+    corazon.style.top = e.clientY + 'px';
+
+    corazon.style.setProperty('--x', (Math.random() - 0.5) * 180 + 'px');
+    corazon.style.setProperty('--y', (Math.random() - 0.5) * 180 + 'px');
+
+    document.body.appendChild(corazon);
+
+    setTimeout(() => corazon.remove(), 1300);
+  }
+});
+/* Bloquear copiar, cortar y seleccionar */
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('cut', e => e.preventDefault());
+document.addEventListener('selectstart', e => e.preventDefault());
+
+/* Bloquear menú del clic derecho */
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+/* Bloquear atajos de teclado para copiar */
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) &&
+      ['c', 'x', 'a', 'u', 's'].includes(e.key.toLowerCase())) {
+    e.preventDefault();
+  }
+});
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* Pega aquí el enlace directo de tu archivo MP3. */
+const AUDIO_SRC = "https://www.dropbox.com/scl/fi/q4s17jkq0gwlospycvp76/Caf-Tacvba-Eres.mp3?rlkey=bw3ihm3erevn1bp1wr27ertno&raw=1";
+const musica = new Audio(AUDIO_SRC);
+musica.loop = true;
+musica.volume = 0.55;
+
+function reproducirMusica() {
+  musica.play().catch(error => {
+    console.log("No se pudo reproducir la música:", error);
+  });
+}
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== NAVEGACIÓN ENTRE SECCIONES ===== */
+function go(n){
+  $$('.sec').forEach(s => s.classList.toggle('on', +s.dataset.n === n));
+  window.scrollTo(0,0);
+  if(n === 2) escribir();
+}
+function reiniciar(){
+  estado.tipo = ''; estado.conds = [];
+  elegidas.clear();
+  $$('.card').forEach(c => c.setAttribute('aria-pressed', 'false'));
+  $('#planAviso').textContent = '';
+  $('#env').classList.remove('open'); $('#abrir').disabled = false;
+  clearTimeout(tt); $('#siMsg').textContent=''; $('#s3next').hidden=true;
+  $('#final7').hidden=true; $('#mas').hidden=false; $('#pacto').hidden=true;
+  $$('#final7 p').forEach(p => p.classList.remove('v'));
+  $('#final').hidden=true; cerrar(); go(1);
+}
+$('#bInicio').onclick = reiniciar;
+$('#fin').onclick = reiniciar;
+$('#s3next').onclick = () => go(4);
+$('#s4next').onclick = () => go(5);
+$('#s5next').onclick = () => go(6);
+$('#s6next').onclick = () => go(7);
+
+/* ===== VENTANA EMERGENTE ===== */
+let ultimoFoco;
+function abrir(html){
+  $('#mbody').innerHTML = html; $('#modal').hidden = false; ultimoFoco = document.activeElement;
+  ($('#mbody').querySelector('input,textarea,button') || $('#mx')).focus();
+}
+function cerrar(){ if($('#modal').hidden) return; $('#modal').hidden = true; ultimoFoco && ultimoFoco.focus && ultimoFoco.focus(); }
+$('#mx').onclick = cerrar;
+$('#modal').addEventListener('click', e => { if(e.target.id === 'modal') cerrar(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') cerrar(); });
+function copiar(texto, boton){
+  const ok = () => { boton.textContent = '¡Copiado!'; };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(texto).then(ok, ()=>{}); }
+  else { const t = document.createElement('textarea'); t.value = texto; document.body.appendChild(t); t.select(); try{document.execCommand('copy'); ok();}catch(e){} t.remove(); }
+}
+
+/* ===== LLUVIA DE CORAZONES Y ESTRELLAS ===== */
+function burst(n = 40, set = ['💗','⭐','🌹','✨']){
+  for(let i = 0; i < n; i++){
+    const e = document.createElement('span'); e.className = 'fx'; e.textContent = set[i % set.length];
+    e.style.cssText = `left:${Math.random()*100}vw;--dx:${(Math.random()-.5)*180}px;--d:${3+Math.random()*3}s;font-size:${18+Math.random()*28}px;animation-delay:${Math.random()*1.2}s`;
+    document.body.appendChild(e); setTimeout(() => e.remove(), 8000);
+  }
+}
+
+/* ===== SECCIÓN 1: ABRIR EL SOBRE ===== */
+$('#abrir').onclick = () => {
+  reproducirMusica();
+  $('#abrir').disabled = true; $('#env').classList.add('open'); burst(10, ['💗','🌹']);
+  setTimeout(() => go(2), 2400);
+};
+
+/* ===== SECCIÓN 2: CARTA QUE SE ESCRIBE SOLA ===== */
+const CARTA = [
+ "Hola, personita especial...",
+ "Quiero dedicarte estas palabras porque hay algo en ti que despierta una sonrisa en mí, incluso en los días más sencillos.",
+ "No necesito una ocasión especial para decirte que me encanta conocerte y descubrir poco a poco esa persona tan bonita que eres.",
+ "Me gustaría compartir contigo momentos sencillos, conversaciones que se alarguen sin mirar el reloj, risas inesperadas y abrazos que hagan sentir que todo está bien.",
+ "No te prometo una historia perfecta, pero sí sinceridad, respeto, cariño y muchas ganas de hacerte sonreír.",
+ "Si tú también lo deseas, me encantaría que nos diéramos la oportunidad de escribir algo bonito, sin prisas y dejando que cada momento hable por sí mismo.",
+ "Esta invitación lleva un poquito de lo que siento y una ilusión enorme por conocerte más.",
+ "¿Te gustaría descubrir conmigo lo bonito que podría nacer entre nosotros?"
+];
+let tt;
+function terminaCarta(){ $('#cartaBtn').hidden = false; $('#saltaCarta').hidden = true; }
+function escribir(){
+  clearTimeout(tt);
+  const box = $('#carta'); box.innerHTML = ''; $('#cartaBtn').hidden = true; $('#saltaCarta').hidden = false;
+  let p = 0, c = 0, el = document.createElement('p'); box.appendChild(el);
+  (function paso(){
+    if(p >= CARTA.length){ terminaCarta(); return; }
+    const txt = CARTA[p];
+    if(c < txt.length){
+      el.textContent = txt.slice(0, ++c);
+      const ch = txt[c-1]; tt = setTimeout(paso, (ch === '.' || ch === '?' ) ? 280 : 28);
+    } else {
+      p++; c = 0;
+      if(p < CARTA.length){ el = document.createElement('p'); box.appendChild(el); el.scrollIntoView({block:'center', behavior:'smooth'}); }
+      tt = setTimeout(paso, 600);
+    }
+  })();
+}
+$('#saltaCarta').onclick = () => { clearTimeout(tt); $('#carta').innerHTML = CARTA.map(t => `<p>${t}</p>`).join(''); terminaCarta(); };
+$('#cartaBtn').onclick = () => go(3);
+
+/* ===== SECCIÓN 3: LA PREGUNTA PRINCIPAL ===== */
+const estado = {tipo:'', conds:[]};
+$('#si').onclick = () => {
+  estado.tipo = 'si'; estado.conds = []; burst(60, ['💗','❤️','✨']);
+  $('#siMsg').textContent = '¡Entonces tenemos una cita pendiente!';
+  $('#s3next').hidden = false; $('#s3next').focus();
+};
+$('#cond').onclick = () => {
+  abrir(`<h3 id="mt">Tengo una condición...</h3><p>Elige las que quieras:</p>
+  <form id="fc" onsubmit="return false">
+  ${['Que me tomes de la mano.','Un abrazo largo y sincero.','Elegir juntos una canción especial.','Compartir una cena tranquila.','Que me regales una sonrisa.'].map(t => `<label><input type="checkbox" value="${esc(t)}">${esc(t)}</label>`).join('')}
+  <label><input type="checkbox" id="otraChk" value="otra">Tengo otra condición.</label>
+  <div id="otraBox" hidden><textarea id="otraTxt" rows="3" maxlength="300" placeholder="Escribe tu condición aquí..." aria-label="Tu condición personalizada"></textarea></div>
+  <p id="cErr" style="color:#ffb3b3;min-height:1.4rem"></p>
+  <button class="btn" id="cEnviar" type="button">Enviar mi condición</button></form>`);
+  $('#otraChk').onchange = e => { $('#otraBox').hidden = !e.target.checked; if(e.target.checked) $('#otraTxt').focus(); };
+  $('#cEnviar').onclick = () => {
+    const lista = $$('#fc input[type=checkbox]:checked').filter(i => i.value !== 'otra').map(i => i.value);
+    if($('#otraChk').checked){ const t = $('#otraTxt').value.trim(); if(!t){ $('#cErr').textContent = 'Escribe tu condición o desmarca esa opción.'; return; } lista.push(t); }
+    if(!lista.length){ $('#cErr').textContent = 'Elige al menos una condición.'; return; }
+    estado.tipo = 'cond'; estado.conds = lista;
+    $('#mbody').innerHTML = `<h3 id="mt">Condiciones aceptadas 🖤</h3><p>Trato hecho. Prometo cumplir:</p><ul>${lista.map(t => `<li>${esc(t)}</li>`).join('')}</ul><button class="btn" id="cOk" type="button">Aceptar y continuar</button>`;
+    burst(30, ['💗','🌹','✨']); $('#cOk').focus();
+    $('#cOk').onclick = () => { cerrar(); $('#siMsg').textContent = '¡Entonces tenemos una cita pendiente!'; $('#s3next').hidden = false; };
+  };
+};
+  /* ===== SECCIÓN 4: ELIGE NUESTRA CITA ===== */
+const ACT = [
+ ['🌹','Regalarnos una rosa','Un pequeño detalle lleno de cariño'],
+ ['🍓','Compartir algo dulce','Una merienda para dos'],
+ ['💞','Un abrazo sin prisa','De esos que hacen sentir en casa'],
+ ['🎶','Escuchar nuestra canción','Y guardar ese momento en el corazón'],
+ ['🌙','Pasear bajo la luna','Tomados de la mano'],
+ ['✨','Mirar las estrellas','Pedir un deseo juntos'],
+ ['☕','Una charla sincera','Conocer cada vez más de nosotros'],
+ ['🌹','Una cena romántica','Un momento tranquilo y especial']
+];
+$('#grid4').innerHTML = ACT.map((a,i) => `<button class="card" type="button" data-i="${i}" aria-pressed="false"><span class="marca" aria-hidden="true">✓</span><span class="ic" aria-hidden="true">${a[0]}</span><b>${a[1]}</b><small>${a[2]}</small></button>`).join('');
+const elegidas = new Set();
+$$('.card').forEach(c => c.onclick = () => {
+  const i = +c.dataset.i; elegidas.has(i) ? elegidas.delete(i) : elegidas.add(i);
+  c.setAttribute('aria-pressed', elegidas.has(i)); $('#planAviso').textContent = '';
+});
+$('#plan').onclick = () => {
+  if(!elegidas.size){ $('#planAviso').textContent = 'Elige al menos una idea para nuestra cita.'; return; }
+  const items = [...elegidas].sort((a,b) => a-b).map(i => ACT[i][0] + ' ' + ACT[i][1]);
+  burst(30, ['💗','🌹','✨']);
+  abrir(`<h3 id="mt">💌 Una cita especial</h3><p>Me encantaría compartir contigo:</p><ul>${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p><i>Lugar: donde haya mantas. Hora: cuando se asome la luna.</i></p><button class="btn" id="cp" type="button">Copiar nuestra cita</button><button class="btn suave" id="cc" type="button">Cerrar</button>`);
+  $('#cp').onclick = () => copiar('Nuestra cita especial:\n' + items.map(t => '- ' + t).join('\n'), $('#cp'));
+  $('#cc').onclick = cerrar;
+};
+
+/* ===== SECCIÓN 5: OBJETOS SECRETOS ===== */
+const SECRETOS = {
+ rosa: ['🌹 Mensaje secreto: así como esta rosa, quisiera que cada día florezca algo bonito entre nosotros.', ['🌹','💗']],
+ cal: ['💞 Un secreto: si pudiera pedir un deseo, sería compartir más momentos contigo.', ['💞','✨']],
+ est: ['🌠 Una estrella fugaz cruzó el cielo. Pide un deseo... yo ya pedí el mío.', ['⭐','✨','🌠']]
+};
+$$('.obj').forEach(o => o.onclick = () => { const s = SECRETOS[o.dataset.k]; $('#secreto').textContent = s[0]; burst(14, s[1]); });
+
+/* ===== SECCIÓN 6: PREGUNTAS SECRETAS ===== */
+const chk = (k, arr) => arr.map(t => `<label><input type="checkbox" data-k="${k}" value="${t}">${t}</label>`).join('');
+const PREG = [
+ ['¿Qué tipo de cita te gustaría compartir conmigo?', chk('peli',['Una cena romántica','Un paseo bajo las estrellas','Una tarde de películas','Una merienda y buena charla','Una sorpresa especial'])],
+ ['¿Qué gesto te hace sentir más especial?', ['Un abrazo sincero','Que te tomen de la mano','Una palabra bonita','Una mirada llena de cariño'].map(t => `<label><input type="radio" name="abrazo" data-k="abrazo" value="${t}">${t}</label>`).join('')],
+ ['¿Qué detalle te gustaría recibir?', chk('dulces',['Una rosa','Una carta escrita a mano','Chocolates','Un abrazo inesperado','Una canción dedicada','Una salida sorpresa'])],
+ ['¿Qué palabra describe lo que buscas en el amor?', '<select data-k="personaje" aria-label="Qué buscas en el amor"><option value="">Elige una...</option>' + ['Complicidad','Respeto','Ternura','Confianza','Romanticismo','Sinceridad'].map(t => `<option>${t}</option>`).join('') + '</select>'],
+ ['¿Qué canción te gustaría que fuera especial para nosotros?', '<input type="text" data-k="cancion" placeholder="Título o artista" aria-label="Canción">'],
+ ['¿Qué haría que una cita conmigo fuera inolvidable?', '<textarea rows="3" data-k="inolvidable" maxlength="400" placeholder="Cuéntame..." aria-label="Qué haría inolvidable la cita"></textarea>']
+];
+$('#preg').innerHTML = PREG.map((p,i) => `<article class="q"><button type="button" aria-expanded="false" aria-controls="cu${i}">${p[0]}</button><div class="cu" id="cu${i}">${p[1]}</div></article>`).join('');
+$$('.q > button').forEach(b => b.onclick = () => { const q = b.parentElement; q.classList.toggle('open'); b.setAttribute('aria-expanded', q.classList.contains('open')); });
+function recoger(){
+  const out = [];
+  PREG.forEach((p,i) => {
+    const box = $('#cu'+i), vals = [];
+    box.querySelectorAll('[data-k]').forEach(f => {
+      if((f.type === 'checkbox' || f.type === 'radio')){ if(f.checked) vals.push(f.value); }
+      else if(f.value.trim()) vals.push(f.value.trim());
+    });
+    out.push([p[0], vals.length ? vals.join(', ') : 'Sin responder']);
+  });
+  return out;
+}
+$('#guardar').onclick = () => {
+  const r = recoger(); burst(20, ['💗','✨']);
+  abrir(`<h3 id="mt">Tus respuestas secretas</h3>${r.map(x => `<p><b>${esc(x[0])}</b><br>${esc(x[1])}</p>`).join('')}<button class="btn" id="cr" type="button">Copiar respuestas</button><button class="btn suave" id="cc2" type="button">Cerrar</button>`);
+  $('#cr').onclick = () => copiar(r.map(x => x[0] + '\n' + x[1]).join('\n\n'), $('#cr'));
+  $('#cc2').onclick = cerrar;
+};
+
+/* ===== SECCIÓN 7: LA SORPRESA FINAL ===== */
+$('#mas').onclick = () => {
+  $('#mas').hidden = true; $('#final7').hidden = false;
+  const ps = $$('#final7 p');
+  ps.forEach((p,i) => setTimeout(() => p.classList.add('v'), 300 + i * 2600));
+  setTimeout(() => { $('#pacto').hidden = false; $('#pacto').focus(); }, 300 + ps.length * 2600);
+};
+/* ===== RESUMEN FINAL (para tomar captura de pantalla) ===== */
+function resumen(){
+  const ul = a => a.length ? '<ul>' + a.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<p><i>Sin elegir</i></p>';
+  const plan = [...elegidas].sort((a,b) => a-b).map(i => ACT[i][0] + ' ' + ACT[i][1]);
+  const resp = recoger().filter(x => x[1] !== 'Sin responder');
+  const decision = estado.tipo === 'cond' ? '<p>Acepto, con estas condiciones:</p>' + ul(estado.conds)
+    : estado.tipo === 'si' ? '<p>Sí, quiero compartir contigo 💗</p>' : '<p><i>Sin responder</i></p>';
+  const secretas = resp.length ? resp.map(x => '<p><b>' + esc(x[0]) + '</b><br>' + esc(x[1]) + '</p>').join('') : '<p><i>Sin responder</i></p>';
+  const fecha = new Date().toLocaleDateString('es', {day:'numeric', month:'long', year:'numeric'});
+  $('#resumen').innerHTML = '<h3 style="text-align:center;font-size:2rem;margin-top:0">🖤 Nuestra historia comienza con una sonrisa</h3>'
+    + '<h3>Mi respuesta</h3>' + decision + '<h3>Momentos elegidos</h3>' + ul(plan) + '<h3>Respuestas secretas</h3>' + secretas
+    + '<small>💗 Con cariño, el ' + esc(fecha) + ' 💗</small>';
+}
+$('#pacto').onclick = () => { resumen(); $('#final').hidden = false; $('#final').scrollTop = 0; burst(70, ['💗','🌹','❤️','✨']); $('#fin').focus(); };
+
+/* ===== ESTRELLAS Y LUCIÉRNAGAS ===== */
+const cv = $('#fx'), cx = cv.getContext('2d'); let W, H;
+function tam(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+addEventListener('resize', tam); tam();
+const estrellas = Array.from({length: 90}, () => ({x: Math.random(), y: Math.random() * .7, r: Math.random() * 1.4 + .3, p: Math.random() * 6}));
+const motas = Array.from({length: 42}, () => ({x: Math.random(), y: Math.random(), v: Math.random() * .0003 + .00008, r: Math.random() * 1.4 + .5, c: '255,220,150', p: Math.random() * 6}));
+const luciernagas = Array.from({length: 34}, () => ({x: Math.random(), y: .15 + Math.random() * .8, vx: (Math.random() - .5) * .00035, vy: (Math.random() - .5) * .00025, r: 1.5 + Math.random() * 2.2, p: Math.random() * 6}));
+function anima(t){
+  cx.clearRect(0, 0, W, H);
+  estrellas.forEach(e => { cx.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * .001 + e.p)); cx.fillStyle = '#e9efff'; cx.beginPath(); cx.arc(e.x * W, e.y * H, e.r, 0, 7); cx.fill(); });
+  motas.forEach(m => {
+    m.y -= m.v * 10; m.x += Math.sin(t * .0007 + m.p) * .0002; if(m.y < -.02){ m.y = 1.02; m.x = Math.random(); }
+    cx.globalAlpha = .22; cx.fillStyle = `rgba(${m.c},.65)`; cx.beginPath(); cx.arc(m.x * W, m.y * H, m.r, 0, 7); cx.fill();
+  });
+  luciernagas.forEach(f => {
+    f.x += f.vx + Math.sin(t * .0008 + f.p) * .00012; f.y += f.vy + Math.cos(t * .0007 + f.p) * .00010;
+    if(f.x < 0) f.x = 1; if(f.x > 1) f.x = 0; if(f.y < .08) f.y = .9; if(f.y > 1) f.y = .12;
+    const glow = .35 + .65 * (0.5 + 0.5 * Math.sin(t * .002 + f.p));
+    cx.globalAlpha = glow; cx.fillStyle = '#ffe9a6'; cx.shadowColor = '#ffe18a'; cx.shadowBlur = 8 + 12 * glow; cx.beginPath(); cx.arc(f.x * W, f.y * H, f.r, 0, Math.PI * 2); cx.fill(); cx.shadowBlur = 0;
+  });
+  cx.globalAlpha = 1;
+  requestAnimationFrame(anima);
+}
+requestAnimationFrame(anima);
+</script>
+</body>
+</html>
