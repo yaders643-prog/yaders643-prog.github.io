@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- Título que aparece en la pestaña del navegador -->
+<title>Feliz Navidad</title>
+
+<!-- Imagen pequeña (favicon) que aparece en la pestaña -->
+<link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/yaders643-prog/favicons/1e55d8b47274b6f7d8a3b609d985a6d6ce22f383/IMG-20261125-WA1292.jpg">
+
+<!-- Nombre del autor de la página -->
+<meta name="author" content="Yader Sanchez">
+
+<!-- Derechos de autor -->
+<meta name="copyright" content="Todos los derechos reservados Yader Sanchez">
+
+<!-- Título que aparece al compartir el enlace -->
+<meta property="og:title" content="🎄🎅🏻 ¡Feliz Navidad! ❤️">
+
+<!-- Descripción que aparece al compartir el enlace -->
+<meta property="og:description" content="Que esta Navidad esté llena de amor, paz y felicidad. 🎄✨ Que la magia de estas fechas ilumine tu vida, que nunca falten las sonrisas y que cada momento esté lleno de alegría y cariño. ❤️🎁🥰❄️">
+
+<!-- Imagen que aparece al compartir el enlace -->
+<meta property="og:image" content="https://raw.githubusercontent.com/yaders643-prog/imagenes-web/refs/heads/main/amor11.jpeg">
+
+<!-- Dirección de tu página web -->
+<meta property="og:url" content="https://yaders643-prog.github.io/Panda.html">
+
+<!-- Indica que el contenido compartido es un sitio web -->
+<meta property="og:type" content="website">
+
+<!-- Permite mostrar una imagen grande al compartir en Twitter/X -->
+<meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://esm.sh">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--gold:#f3d58a;--gold-light:#fff0c2}
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{height:100%;width:100%;overflow:hidden;background:#120d12;color:#fff;font-family:Montserrat,sans-serif;touch-action:pan-x pan-y}
+    #video-bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;filter:brightness(.58) saturate(.9)}
+    canvas.webgl{position:fixed;inset:0;width:100%!important;height:100%!important;display:block;outline:none;z-index:2}
+    .scene-vignette{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(8,5,8,.42) 100%),linear-gradient(180deg,rgba(10,7,10,.18),transparent 55%,rgba(10,7,10,.3))}
+    #snow{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+    .snowflake{position:absolute;top:-15px;left:var(--left);font-size:var(--size);opacity:var(--opacity);color:#fff;text-shadow:0 0 8px #fff;animation:snowfall var(--duration) linear var(--delay) infinite}
+    @keyframes snowfall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+    #navidad-mensajes{position:fixed;top:8%;left:50%;transform:translateX(-50%);z-index:6;width:min(92vw,950px);padding:0 12px;text-align:center;pointer-events:none;font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,4.5vw,3.4rem);font-weight:600;line-height:1.12;color:var(--gold-light);text-shadow:0 2px 5px #160b0d,0 0 18px rgba(244,197,104,.72);opacity:0;transition:opacity .7s ease}
+    #btn-musica{position:fixed;top:max(16px,env(safe-area-inset-top));right:15px;z-index:8;border:1px solid rgba(243,213,138,.7);border-radius:999px;padding:11px 17px;background:rgba(24,15,19,.72);backdrop-filter:blur(10px);color:#fff0c2;font:500 .82rem Montserrat,sans-serif;box-shadow:0 5px 24px #0005;cursor:pointer}
+    #welcome{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:linear-gradient(135deg,rgba(12,8,12,.84),rgba(49,17,27,.72)),url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1600&q=80') center/cover;transition:opacity .8s ease,visibility .8s ease}
+    #welcome.hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .welcome-card{width:min(92vw,550px);padding:clamp(30px,6vw,52px) 24px;text-align:center;border:1px solid rgba(243,213,138,.6);border-radius:25px;background:linear-gradient(145deg,rgba(35,19,24,.82),rgba(15,12,17,.72));backdrop-filter:blur(12px);box-shadow:0 25px 80px #0008}
+    .welcome-card .eyebrow{color:var(--gold);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:15px}
+    .welcome-card h1{font:600 clamp(3rem,10vw,5rem)/.95 'Cormorant Garamond',serif;color:var(--gold-light);margin-bottom:18px;text-shadow:0 0 22px #d6a74b66}
+    .welcome-card p{max-width:390px;margin:0 auto 26px;color:#fff3df;font-size:.88rem;line-height:1.8}
+    #btn-entrar{border:1px solid #f3d58a;border-radius:999px;padding:14px 27px;background:linear-gradient(135deg,#f5dfa5,#c69a4c);color:#32151b;font:600 .76rem Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px #d3a65044}
+    #hint{position:fixed;z-index:7;bottom:16px;left:50%;transform:translateX(-50%);padding:9px 14px;border:1px solid #f3d58a44;border-radius:999px;background:#120d1280;color:#fff0c2;font-size:.63rem;white-space:nowrap;pointer-events:none}
+    @media(max-width:600px){#navidad-mensajes{top:11%;font-size:clamp(1.4rem,6vw,2.1rem)}#btn-musica{top:max(12px,env(safe-area-inset-top));right:10px;padding:10px 13px;font-size:.72rem}#hint{font-size:.56rem;bottom:12px}}
+ 
+  
+#btnWhatsApp {
+  display: flex !important;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  bottom: auto;
+  left: auto;
+  z-index: 999999;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 5px !important;
+  text-decoration: none;
+  animation: parpadeo 1.8s infinite;
+}
+
+#btnWhatsApp .texto {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+#btnWhatsApp .titulo {
+  color: #ffe5ef !important;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+#btnWhatsApp .subtitulo {
+  color: white !important;
+  font-size: 8px;
+}
+
+@keyframes parpadeo {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.20; }
+}
+
+
+    #carta{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at center,rgba(70,20,32,.6),rgba(8,5,8,.9));backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+    #carta.on{opacity:1;visibility:visible}
+    .sobre{position:absolute;width:min(78vw,330px);aspect-ratio:3/2;perspective:900px;transform:scale(.4) translateY(40px);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s;pointer-events:none}
+    #carta.abre .sobre{transform:none}
+    #carta.leer .sobre{opacity:0;transform:translateY(170px) scale(.9)}
+    .sobre .cuerpo,.sobre .frente,.sobre .papel{position:absolute;inset:0;border-radius:7px}
+    .sobre .cuerpo{background:linear-gradient(160deg,#fbf1d9,#e9d4a0);box-shadow:0 25px 70px #000b,0 0 60px #f3d58a55;z-index:1}
+    .sobre .papel{inset:7% 9%;background:#fffaf0;z-index:2;transition:transform .9s 1s ease;box-shadow:0 0 0 1px #d9b36a55}
+    #carta.abre .papel{transform:translateY(-48%)}
+    .sobre .frente{z-index:3;background:linear-gradient(160deg,#f7e9c6,#e6cf98);clip-path:polygon(0 100%,0 0,50% 56%,100% 0,100% 100%)}
+    .sobre .tapa{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:top;background:linear-gradient(#f4e4bb,#dfc58a);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:7px 7px 0 0}
+    #carta.abre .tapa{animation:tapa .8s .4s ease forwards}
+    @keyframes tapa{0%{transform:rotateX(0);z-index:4}49%{z-index:4}50%{z-index:0}100%{transform:rotateX(180deg);z-index:0}}
+    .sobre .sello{position:absolute;z-index:5;left:50%;top:56%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0364f,#8a0f24);box-shadow:0 3px 10px #0008;display:grid;place-items:center;color:#ffd88a;font-size:1.1rem;transition:opacity .3s .35s}
+    #carta.abre .sello{opacity:0}
+    .hoja{position:relative;width:min(92vw,470px);max-height:84vh;overflow:auto;padding:clamp(30px,6vw,46px) clamp(24px,6vw,42px);border-radius:14px;background:linear-gradient(160deg,#fffaf0,#f6e8c8);color:#4a2a22;border:1px solid #d9b36a;box-shadow:0 30px 90px #000a,inset 0 0 60px #e8cf9a66,0 0 70px #f3d58a44;opacity:0;transform:translateY(50px) scale(.88);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+    #carta.leer .hoja{opacity:1;transform:none;pointer-events:auto}
+    .hoja h2{font:700 clamp(2.1rem,8vw,2.9rem)/1 'Cormorant Garamond',serif;color:#8a1c2b;margin-bottom:18px}
+    .hoja p{font:600 clamp(1.08rem,4.3vw,1.3rem)/1.6 'Cormorant Garamond',serif;margin-bottom:13px;opacity:0;transform:translateY(12px)}
+    #carta.leer .hoja p{animation:aparece .8s forwards;animation-delay:calc(var(--i)*.6s + .5s)}
+    @keyframes aparece{to{opacity:1;transform:none}}
+    .hoja .firma{text-align:right;color:#8a1c2b;font-style:italic;margin-top:6px}
+    #cerrar-carta{display:block;margin:18px auto 0;border:1px solid #c69a4c;border-radius:999px;padding:11px 24px;background:linear-gradient(135deg,#f5dfa5,#c69a4c);color:#32151b;font:600 .72rem Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+  </style>
+</head>
+<body>
+  <video id="video-bg" autoplay loop muted playsinline style="position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:cover;z-index:0;pointer-events:none;">
+    <source src="https://github.com/Baque2005/Organizador/raw/refs/heads/master/From%20KlickPin%20CF%20Christmas%20Cards%20I%20Merry%20Christmas.mp4" type="video/mp4">
+  </video>
+  <canvas class="webgl"></canvas>
+  <div class="scene-vignette"></div>
+  <div id="snow" aria-hidden="true"></div>
+  <div id="navidad-mensajes" style="position:fixed;top:10%;left:50%;transform:translateX(-50%);z-index:100000;font-family:'Quicksand',sans-serif;font-size:3.2rem;color:#fff;text-shadow:2px 2px 12px #222;pointer-events:none;text-align:center;min-width:300px;max-width:90vw;"></div>
+<a
+  id="btnWhatsApp"
+  href="https://wa.me/50589081483"
+  target="_blank"
+  rel="noopener">
+
+  <span class="texto">
+    <span class="titulo">¿Quieres uno personalizado?</span>
+    <span class="subtitulo">Contáctame directamente, tocando aquí.</span>
+  </span>
+
+</a>
+  <audio id="audio-musica" src="https://github.com/Baque2005/Organizador/raw/refs/heads/master/Mariah%20Carey%20-%20All%20I%20Want%20for%20Christmas%20Is%20You%20(Make%20My%20Wish%20Come%20True%20Edition).mp3"></audio>
+
+
+  <div id="hint">✧ Toca la carta dentro del cubo ✉ · Arrastra para explorar ✧</div>
+  <section id="welcome" aria-label="Bienvenida navideña"><div class="welcome-card">
+    <div class="eyebrow">Una experiencia especial</div><h1>Feliz<br>Navidad</h1>
+    <p>Que la luz de estas fiestas ilumine tus días y que nunca falten motivos para sonreír. Preparé este pequeño rincón navideño para ti.</p>
+    <button id="btn-entrar" type="button">Entrar a la Navidad ✨</button>
+  </div></section>
+
+  <div id="carta" aria-label="Carta">
+    <div class="sobre"><div class="cuerpo"></div><div class="papel"></div><div class="frente"></div><div class="tapa"></div><div class="sello">&#10084;</div></div>
+    <div class="hoja">
+      <h2>Mi amor,</h2>
+      <p style="--i:0">Quise guardar estas palabras en un lugar especial, tan brillante como lo que siento por ti.</p>
+      <p style="--i:1">Gracias por cada risa, cada abrazo y cada momento que hace mis días más bonitos. Contigo hasta lo simple se vuelve mágico.</p>
+      <p style="--i:2">Esta Navidad solo quiero seguir a tu lado, cuidándote y haciéndote sonreír, hoy y todos los días del año.</p>
+      <p style="--i:3">Que todos tus sueños se cumplan, y que yo pueda verlos contigo.</p>
+      <p class="firma" style="--i:4">Te amo mucho. Feliz Navidad &#10084;</p>
+       <p class="firma" style="--i:5; color: #0000FF;">Att: Tu amor 💙</p>
+      <button id="cerrar-carta" type="button">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Shaders -->
+  <script type="x-shader/x-vertex" id="vertexshaderCandle">
+    void main() {
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  </script>
+
+  <script type="x-shader/x-fragment" id="fragmentshaderCandle">
+    uniform float time; 
+    uniform float colorSpeed;
+    uniform float delay; 
+    uniform vec3 baseColor;
+    uniform vec3 finalColor;
+    varying vec2 vUv;
+
+    void main() {
+      float animatedTime = time - delay;
+      animatedTime = mod(animatedTime, colorSpeed);
+      float mixFactor = animatedTime / colorSpeed;
+      vec3 finalColor = mix(baseColor, finalColor, mixFactor);
+      gl_FragColor = vec4(finalColor, 1.0);
+    }
+  </script>
+
+  <!-- JS incrustado -->
+  <script type="module">
+    import * as THREE from "https://esm.sh/three@0.151.3"
+    import { OrbitControls } from "https://esm.sh/three@0.151.3/addons/controls/OrbitControls.js"
+    import { OutlineEffect } from "https://esm.sh/three@0.151.3/addons/effects/OutlineEffect.js"
+    import { GLTFLoader } from "https://esm.sh/three@0.151.3/examples/jsm/loaders/GLTFLoader.js"
+
+    // Música: suena al entrar
+    const audioMusica = document.getElementById('audio-musica');
+    let musicaActiva = false;
+    audioMusica.addEventListener('ended', () => { musicaActiva = false; });
+
+    const _VS = `
+    uniform float pointMultiplier;
+    attribute float size;
+    attribute float angle;
+    attribute vec4 aColor;
+    varying vec4 vColor;
+    varying vec2 vAngle;
+    void main() {
+      vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+      gl_Position = projectionMatrix * mvPosition;
+      gl_PointSize = size * pointMultiplier / gl_Position.w;
+      vAngle = vec2(cos(angle), sin(angle));
+      vColor = aColor;
+    }`;
+
+    const _FS = `
+    uniform sampler2D diffuseTexture;
+    varying vec4 vColor;
+    varying vec2 vAngle;
+    void main() {
+      vec2 coords = (gl_PointCoord - 0.5) * mat2(vAngle.x, vAngle.y, -vAngle.y, vAngle.x) + 0.5;
+      gl_FragColor = texture2D(diffuseTexture, coords) * vColor;
+    }`;
+
+    function getLinearSpline(lerp) {
+      const points = [];
+      const _lerp = lerp;
+      function addPoint(t, d) { points.push([t, d]); }
+      function getValueAt(t) {
+        let p1 = 0;
+        for (let i = 0; i < points.length; i++) {
+          if (points[i][0] >= t) { break; }
+          p1 = i;
+        }
+        const p2 = Math.min(points.length - 1, p1 + 1);
+        if (p1 == p2) return points[p1][1];
+        return _lerp((t - points[p1][0]) / (points[p2][0] - points[p1][0]), points[p1][1], points[p2][1]);
+      }
+      return { addPoint, getValueAt };
+    }
+
+    function getParticleSystem(params) {
+      const { camera, emitter, parent, rate, texture } = params;
+      const uniforms = {
+        diffuseTexture: { value: new THREE.TextureLoader().load(texture) },
+        pointMultiplier: { value: window.innerHeight / (2.0 * Math.tan(30.0 * Math.PI / 180.0)) }
+      };
+      const _material = new THREE.ShaderMaterial({
+        uniforms, vertexShader: _VS, fragmentShader: _FS,
+        blending: THREE.AdditiveBlending, depthTest: true, depthWrite: false,
+        transparent: true, vertexColors: true
+      });
+
+      let _particles = [];
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute([], 3));
+      geometry.setAttribute('size', new THREE.Float32BufferAttribute([], 1));
+      geometry.setAttribute('aColor', new THREE.Float32BufferAttribute([], 4));
+      geometry.setAttribute('angle', new THREE.Float32BufferAttribute([], 1));
+      const _points = new THREE.Points(geometry, _material);
+      parent.add(_points);
+
+      const alphaSpline = getLinearSpline((t, a, b) => a + t * (b - a));
+      alphaSpline.addPoint(0.0, 0.0); alphaSpline.addPoint(0.6, 1.0); alphaSpline.addPoint(1.0, 0.0);
+
+      const colorSpline = getLinearSpline((t, a, b) => a.clone().lerp(b, t));
+      colorSpline.addPoint(0.0, new THREE.Color(0xFFFFFF)); colorSpline.addPoint(1.0, new THREE.Color(0xff8080));
+
+      const sizeSpline = getLinearSpline((t, a, b) => a + t * (b - a));
+      sizeSpline.addPoint(0.0, 0.0); sizeSpline.addPoint(1.0, 1.0);
+
+      const radius = 0.5; const maxLife = 1.5; const maxSize = 3.0; let gdfsghk = 0.0;
+
+      function _AddParticles(timeElapsed) {
+        gdfsghk += timeElapsed;
+        const n = Math.floor(gdfsghk * rate); gdfsghk -= n / rate;
+        for (let i = 0; i < n; i++) {
+          const life = (Math.random() * 0.75 + 0.25) * maxLife;
+          _particles.push({
+            position: new THREE.Vector3((Math.random() * 1.5 - 1) * radius, (Math.random() * .125 - 1) * radius, (Math.random() * 1.5 - 1) * radius).add(emitter.position),
+            size: (Math.random() * 0.5 + 0.5) * maxSize,
+            colour: new THREE.Color(), alpha: 1.0, life, maxLife: life,
+            rotation: Math.random() * 2.0 * Math.PI, rotationRate: Math.random() * 0.01 - 0.005,
+            velocity: new THREE.Vector3(0, 1.5, 0),
+          });
+        }
+      }
+
+      function _UpdateGeometry() {
+        const positions = [], sizes = [], colours = [], angles = [];
+        for (let p of _particles) {
+          positions.push(p.position.x, p.position.y, p.position.z);
+          colours.push(p.colour.r, p.colour.g, p.colour.b, p.alpha);
+          sizes.push(p.currentSize); angles.push(p.rotation);
+        }
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        geometry.setAttribute('size', new THREE.Float32BufferAttribute(sizes, 1));
+        geometry.setAttribute('aColor', new THREE.Float32BufferAttribute(colours, 4));
+        geometry.setAttribute('angle', new THREE.Float32BufferAttribute(angles, 1));
+        geometry.attributes.position.needsUpdate = true;
+        geometry.attributes.size.needsUpdate = true;
+        geometry.attributes.aColor.needsUpdate = true;
+        geometry.attributes.angle.needsUpdate = true;
+      }
+      _UpdateGeometry();
+
+      function _UpdateParticles(timeElapsed) {
+        for (let p of _particles) { p.life -= timeElapsed; }
+        _particles = _particles.filter(p => p.life > 0.0);
+        for (let p of _particles) {
+          const t = 1.0 - p.life / p.maxLife;
+          p.rotation += p.rotationRate;
+          p.alpha = alphaSpline.getValueAt(t);
+          p.currentSize = p.size * sizeSpline.getValueAt(t);
+          p.colour.copy(colorSpline.getValueAt(t));
+          p.position.add(p.velocity.clone().multiplyScalar(timeElapsed));
+          const drag = p.velocity.clone().multiplyScalar(timeElapsed * 0.1);
+          drag.x = Math.sign(p.velocity.x) * Math.min(Math.abs(drag.x), Math.abs(p.velocity.x));
+          drag.y = Math.sign(p.velocity.y) * Math.min(Math.abs(drag.y), Math.abs(p.velocity.y));
+          drag.z = Math.sign(p.velocity.z) * Math.min(Math.abs(drag.z), Math.abs(p.velocity.z));
+          p.velocity.sub(drag);
+        }
+        _particles.sort((a, b) => camera.position.distanceTo(b.position) - camera.position.distanceTo(a.position));
+      }
+
+      function update(timeElapsed) { _AddParticles(timeElapsed); _UpdateParticles(timeElapsed); _UpdateGeometry(); }
+      return { update };
+    }
+
+    const canvas = document.querySelector('canvas.webgl');
+    const scene = new THREE.Scene();
+    const gltfLoader = new GLTFLoader();
+    const textureLoader = new THREE.TextureLoader();
+    const sizes = { width: window.innerWidth, height: window.innerHeight };
+    const camera = new THREE.PerspectiveCamera(10, sizes.width / sizes.height, 0.1, 1000);
+    const controls = new OrbitControls(camera, canvas);
+    const minPan = new THREE.Vector3(-5, -2, -5), maxPan = new THREE.Vector3(5, 2, 5);
+    let clock = new THREE.Clock(), mixer;
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    const effect = new OutlineEffect(renderer, { defaultThickness: 0.0014, defaultColor: new THREE.Color(0x202020).toArray(), defaultAlpha: 1, defaultVisible: true });
+    renderer.setSize(sizes.width, sizes.height);
+
+    // Mensajes de cariño y navidad
+    const mensajes = [
+      "♥",   ];
+    let mensajeIndex = 0;
+    const mensajeDiv = document.getElementById('navidad-mensajes');
+    function ajustarFuenteMensaje() {
+      const w = window.innerWidth;
+      if (w < 600) {
+        mensajeDiv.style.fontSize = '1.3rem';
+      } else if (w < 900) {
+        mensajeDiv.style.fontSize = '2.2rem';
+      } else {
+        mensajeDiv.style.fontSize = '3.2rem';
+      }
+    }
+    window.addEventListener('resize', ajustarFuenteMensaje);
+    ajustarFuenteMensaje();
+
+    let mensajeActivo = false;
+    function mostrarMensaje() {
+      if (!mensajeActivo) return;
+      mensajeDiv.style.opacity = '0';
+      mensajeDiv.innerText = mensajes[mensajeIndex];
+      setTimeout(() => { mensajeDiv.style.opacity = '1'; }, 100);
+      setTimeout(() => {
+        mensajeDiv.style.opacity = '0';
+        mensajeIndex = (mensajeIndex + 1) % mensajes.length;
+        setTimeout(() => { if (mensajeActivo) mostrarMensaje(); }, 800);
+      }, 2200);
+    }
+    mensajeDiv.style.transition = 'opacity 0.7s';
+    // Los mensajes comienzan al pulsar «Entrar a la Navidad».
+    document.getElementById('btn-entrar').addEventListener('click', () => {
+      document.getElementById('welcome').classList.add('hidden');
+      mensajeActivo = true;
+      mostrarMensaje();
+      document.getElementById('hint').style.opacity = '1';
+      setTimeout(() => { document.getElementById('hint').style.opacity = '0'; }, 9000);
+      // La música se intenta iniciar tras el toque del usuario.
+      if (!musicaActiva) { audioMusica.currentTime = 53; audioMusica.play().then(() => { musicaActiva = true; }).catch(e => console.warn('No se pudo reproducir la música:', e)); }
+    });
+
+    // Nieve decorativa ligera.
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 34; i++) {
+      const flake = document.createElement('span'); flake.className = 'snowflake';
+      flake.textContent = Math.random() > .55 ? '✦' : '❄';
+      flake.style.setProperty('--left', Math.random()*100 + '%');
+      flake.style.setProperty('--size', (7+Math.random()*12) + 'px');
+      flake.style.setProperty('--opacity', (.25+Math.random()*.6).toFixed(2));
+      flake.style.setProperty('--duration', (9+Math.random()*15) + 's');
+      flake.style.setProperty('--delay', (-Math.random()*22) + 's');
+      flake.style.setProperty('--drift', ((Math.random()-.5)*170) + 'px'); snow.appendChild(flake);
+    }
+
+    const getLights = () => {
+      const ambientLight = new THREE.AmbientLight("#ffffff", .9)
+      scene.add(ambientLight)
+      const light = new THREE.DirectionalLight('#ffffff')
+      scene.add(light)
+      light.position.set(-2, 5, 0); light.intensity = .35
+    }
+
+    const getControls = () => {
+      controls.enableDamping = true; controls.dampingFactor = 0.06; controls.enableZoom = true; controls.enablePan = false; controls.autoRotate = true; controls.autoRotateSpeed = 0.55; 
+      controls.minPolarAngle = Math.PI / 5; controls.maxPolarAngle = Math.PI / 2;
+      if (sizes.width < 600) { controls.minDistance = 18; controls.maxDistance = 85; }
+      else if (sizes.width < 900) { controls.minDistance = 20; controls.maxDistance = 110; }
+      else { controls.minDistance = 20; controls.maxDistance = 140; }
+    }
+
+    const getModels = () => {
+      gltfLoader.load('https://rawcdn.githack.com/ricardoolivaalonso/threejs-journey01/e3cfc35a8270972a21435ad885da2bab54ec2d11/model.glb',
+        (gltf) => {
+          gltf.scene.traverse(child => { child.material = bakedMaterial; });
+          scene.add(gltf.scene); scene.position.set(0, -.3, 0);
+        });
+      gltfLoader.load('https://rawcdn.githack.com/ricardoolivaalonso/threejs-journey01/e3cfc35a8270972a21435ad885da2bab54ec2d11/model2.glb',
+        (gltf) => {
+          gltf.scene.traverse(child => {
+            if (child.material) {
+              if (child.material.name === 'GiftBox' || child.name.toLowerCase().includes('gift')) {
+                giftMeshes.push(child);
+              }
+              if (child.material.name == 'SnowSimple') child.material = snowMaterial;
+              if (child.material.name == 'Window') child.material = windowMaterial;
+              if (child.material.name == 'NeonBase') child.material = neonBaseMaterial;
+              if (child.material.name == 'Neon.001') child.material = neonMaterial2;
+              if (child.material.name == 'Neon') child.material = neonMaterial;
+              if (child.material.name == 'Fire') child.material = fireMaterial;
+            }
+          });
+          const animations = gltf.animations;
+          mixer = new THREE.AnimationMixer(gltf.scene);
+          animations.forEach(clip => mixer.clipAction(clip).play());
+          scene.add(gltf.scene); scene.position.set(0, -.3, 0); scene.updateMatrixWorld(true);
+          placeCubeFromGift();
+        });
+      setTimeout(() => { if (!cubeGroup) buildCube(new THREE.Vector3(1.2, -2, -.6), .9); }, 7000);
+    }
+
+    // La cámara gira automáticamente y se detiene temporalmente cuando el usuario la mueve.
+    let manualUntil = 0;
+    controls.addEventListener('start', () => { manualUntil = performance.now() + 7000; });
+    controls.addEventListener('end', () => { manualUntil = performance.now() + 7000; });
+
+    const getCamera = () => {
+      const aspect = sizes.width / sizes.height;
+      // Aumentamos el fov para que el objeto se vea más pequeño
+      let fov;
+      if (sizes.width < 600) {
+        fov = 22;
+      } else if (sizes.width < 900) {
+        fov = 18;
+      } else {
+        fov = 14;
+      }
+      camera.fov = fov; camera.aspect = aspect; camera.updateProjectionMatrix();
+      if (!camera.userData.initialPositionSet) {
+        const radius = sizes.width < 600 ? 60 : sizes.width < 900 ? 80 : 110;
+        const height = sizes.width < 600 ? 18 : 22;
+        camera.position.set(radius, height, 0); camera.userData.initialPositionSet = true;
+      }
+      scene.add(camera);
+    }
+
+    const bakedTexture = textureLoader.load('https://rawcdn.githack.com/ricardoolivaalonso/threejs-journey01/e3cfc35a8270972a21435ad885da2bab54ec2d11/baked.jpg')
+    bakedTexture.flipY = false
+    const bakedMaterial = new THREE.MeshStandardMaterial({ map: bakedTexture, side: THREE.DoubleSide, roughness: .5 })
+    const snowMaterial = new THREE.MeshPhysicalMaterial({ color: 0xeeeeee, roughness: .6, metalness: .1, reflectivity: .75 })
+    const windowMaterial = new THREE.MeshBasicMaterial({ color: 0xFFDCC2, side: THREE.DoubleSide })
+    const neonBaseMaterial = new THREE.MeshStandardMaterial({ emissive: 0xffffff, side: THREE.DoubleSide })
+    const neonMaterial = new THREE.ShaderMaterial({
+  uniforms: {
+    time: { value: 1.0 },
+    delay: { value: 1.0 },
+    colorSpeed: { value: 5.0 },
+    baseColor: { value: new THREE.Color(0x990000) },
+    finalColor: { value: new THREE.Color(0xff2222) }
+  },
+  vertexShader: document.getElementById('vertexshaderCandle').textContent,
+  fragmentShader: document.getElementById('fragmentshaderCandle').textContent
+});
+
+const neonMaterial2 = new THREE.ShaderMaterial({
+  uniforms: {
+    time: { value: 1.0 },
+    delay: { value: 1.0 },
+    colorSpeed: { value: 5.0 },
+    baseColor: { value: new THREE.Color(0xb8860b) },
+    finalColor: { value: new THREE.Color(0xffd700) }
+  },
+  vertexShader: document.getElementById('vertexshaderCandle').textContent,
+  fragmentShader: document.getElementById('fragmentshaderCandle').textContent
+});
+    const fireMaterial = new THREE.MeshPhongMaterial({ color: 0xffdab9, side: THREE.DoubleSide }); fireMaterial.userData.outlineParameters = { thickness: 0 }
+    const cube = new THREE.Mesh(new THREE.BoxGeometry(1, .01, .5), new THREE.MeshStandardMaterial({ color: 0xffffff }))
+    cube.position.set(.1, -2.2, -1.6); scene.add(cube)
+    const fireEffect = getParticleSystem({ camera, emitter: cube, parent: scene, rate: 200, texture: 'https://rawcdn.githack.com/ricardoolivaalonso/threejs-journey01/e3cfc35a8270972a21435ad885da2bab54ec2d11/fire.png' })
+
+
+    // ===== Cubo de cristal con carta =====
+    const giftMeshes = [];
+    let cubeGroup = null, envelope = null, sparkles = null, halo = null, cubeLight = null, cubeSize = 1, cubeT0 = 0;
+    const noOutline = m => { m.userData.outlineParameters = { visible: false, thickness: 0 }; return m; };
+    function glowTex(col) {
+      const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+      const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+      gr.addColorStop(0, col + 'ff'); gr.addColorStop(.35, col + '66'); gr.addColorStop(1, col + '00');
+      g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c);
+    }
+    function heart(g, cx, cy, k) {
+      g.beginPath(); g.moveTo(cx, cy + k * .35);
+      g.bezierCurveTo(cx - k * .8, cy - k * .1, cx - k * .4, cy - k * .7, cx, cy - k * .25);
+      g.bezierCurveTo(cx + k * .4, cy - k * .7, cx + k * .8, cy - k * .1, cx, cy + k * .35); g.fill();
+    }
+    function envelopeTex() {
+      const W = 512, H = 340, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+      let gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#fff6df'); gr.addColorStop(1, '#ecd7a2');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      g.strokeStyle = 'rgba(150,110,50,.5)'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(0, H); g.lineTo(W * .45, H * .5); g.moveTo(W, H); g.lineTo(W * .55, H * .5); g.stroke();
+      gr = g.createLinearGradient(0, 0, 0, H * .65); gr.addColorStop(0, '#f6e6bd'); gr.addColorStop(1, '#dfc386');
+      g.fillStyle = gr; g.beginPath(); g.moveTo(0, 0); g.lineTo(W, 0); g.lineTo(W / 2, H * .64); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(150,110,50,.7)'; g.stroke();
+      g.strokeStyle = '#c9a04a'; g.lineWidth = 8; g.strokeRect(6, 6, W - 12, H - 12);
+      const sr = g.createRadialGradient(W / 2 - 12, H * .64 - 14, 4, W / 2, H * .64, 48);
+      sr.addColorStop(0, '#ef4a62'); sr.addColorStop(1, '#8a0f24');
+      g.fillStyle = sr; g.beginPath(); g.arc(W / 2, H * .64, 46, 0, 7); g.fill();
+      g.strokeStyle = '#ffd88a'; g.lineWidth = 3; g.beginPath(); g.arc(W / 2, H * .64, 38, 0, 7); g.stroke();
+      g.fillStyle = '#ffd88a'; heart(g, W / 2, H * .64 + 2, 46);
+      const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+    }
+    function buildCube(center, s) {
+      if (cubeGroup) return;
+      cubeSize = s; cubeGroup = new THREE.Group(); cubeGroup.position.copy(center); cubeGroup.scale.setScalar(.001);
+      const h = s / 2, t = s * .045;
+      const gold = noOutline(new THREE.MeshStandardMaterial({ color: 0xf2c14e, metalness: .55, roughness: .28, emissive: 0x6b4300, emissiveIntensity: .55 }));
+      const red = noOutline(new THREE.MeshStandardMaterial({ color: 0xc1122e, metalness: .1, roughness: .35, emissive: 0x3a0008, emissiveIntensity: .6 }));
+      const velvet = noOutline(new THREE.MeshStandardMaterial({ color: 0x8a1026, roughness: .95, emissive: 0x2a0309, emissiveIntensity: .6 }));
+      const glass = noOutline(new THREE.MeshPhysicalMaterial({ color: 0xd8ecff, transparent: true, opacity: .14, roughness: .04, metalness: 0, clearcoat: 1, clearcoatRoughness: .05, side: THREE.DoubleSide, depthWrite: false }));
+      cubeGroup.add(new THREE.Mesh(new THREE.BoxGeometry(s, s, s), glass));
+      const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); cubeGroup.add(o); return o; };
+      for (const a of [-1, 1]) for (const b of [-1, 1]) {
+        add(new THREE.BoxGeometry(s + t, t, t), gold, 0, a * h, b * h);
+        add(new THREE.BoxGeometry(t, s + t, t), gold, a * h, 0, b * h);
+        add(new THREE.BoxGeometry(t, t, s + t), gold, a * h, b * h, 0);
+        for (const c of [-1, 1]) add(new THREE.SphereGeometry(t * 1.25, 16, 12), gold, a * h, b * h, c * h);
+      }
+      add(new THREE.BoxGeometry(s * 1.14, s * .07, s * 1.14), gold, 0, -h - s * .035, 0);
+      add(new THREE.BoxGeometry(s * 1.06, s * .03, s * 1.06), gold, 0, -h - s * .085, 0);
+      add(new THREE.CylinderGeometry(s * .44, s * .44, s * .04, 48), velvet, 0, -h + s * .02, 0);
+      add(new THREE.BoxGeometry(s * .13, s * .02, s * 1.05), red, 0, h + s * .012, 0);
+      add(new THREE.BoxGeometry(s * 1.05, s * .02, s * .13), red, 0, h + s * .012, 0);
+      for (const d of [-1, 1]) {
+        const lo = add(new THREE.TorusGeometry(s * .12, s * .035, 12, 28), red, d * s * .11, h + s * .1, 0);
+        lo.scale.set(1, 1.35, .6); lo.rotation.z = d * .9;
+      }
+      add(new THREE.SphereGeometry(s * .05, 16, 12), red, 0, h + s * .06, 0);
+      envelope = new THREE.Mesh(new THREE.PlaneGeometry(s * .66, s * .66 * 340 / 512), noOutline(new THREE.MeshStandardMaterial({ map: envelopeTex(), emissiveMap: null, emissive: 0x6b5320, emissiveIntensity: .35, roughness: .8, side: THREE.DoubleSide })));
+      cubeGroup.add(envelope);
+      halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#ffd98a'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: .7 }));
+      halo.scale.setScalar(s * 1.5); halo.raycast = () => {}; cubeGroup.add(halo);
+      const N = 70, pos = new Float32Array(N * 3);
+      for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - .5) * s * .86; pos[i * 3 + 1] = (Math.random() - .5) * s * .86; pos[i * 3 + 2] = (Math.random() - .5) * s * .86; }
+      const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      sparkles = new THREE.Points(sg, new THREE.PointsMaterial({ map: glowTex('#fff2c0'), size: s * .09, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .9 }));
+      sparkles.raycast = () => {}; cubeGroup.add(sparkles);
+      cubeLight = new THREE.PointLight(0xffc678, 1.6, s * 7, 2); cubeGroup.add(cubeLight);
+      scene.add(cubeGroup); cubeT0 = performance.now() / 1000;
+    }
+    function placeCubeFromGift() {
+      if (cubeGroup) return;
+      const box = new THREE.Box3(); giftMeshes.forEach(m => { box.expandByObject(m); });
+      const sz = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
+      const s = Math.max(sz.x, sz.y, sz.z);
+      if (!giftMeshes.length || box.isEmpty() || s < .2 || s > 4) { buildCube(new THREE.Vector3(1.2, -2, -.6), .9); return; }
+      giftMeshes.forEach(m => { m.visible = false; });
+      ctr.y = box.min.y + s / 2 + s * .08; ctr.sub(scene.position);
+      buildCube(ctr, s);
+    }
+    const _v = new THREE.Vector3();
+    function animateCube() {
+      if (!cubeGroup) return;
+      const t = performance.now() / 1000, s = cubeSize, k = Math.min(1, (t - cubeT0) / 1.4);
+      cubeGroup.scale.setScalar(Math.max(.001, 1 + 2.70158 * Math.pow(k - 1, 3) + 1.70158 * Math.pow(k - 1, 2)));
+      envelope.position.y = Math.sin(t * 1.6) * s * .03;
+      envelope.rotation.y = Math.atan2(camera.position.x - cubeGroup.position.x, camera.position.z - cubeGroup.position.z) + Math.sin(t * .9) * .22;
+      envelope.rotation.z = Math.sin(t * 1.1) * .06;
+      _v.copy(cubeGroup.position).sub(camera.position).normalize().multiplyScalar(s * .2); halo.position.copy(_v);
+      halo.material.opacity = .55 + .25 * Math.sin(t * 2.2); halo.scale.setScalar(s * (1.45 + .12 * Math.sin(t * 2.2)));
+      sparkles.rotation.y = t * .12; sparkles.material.opacity = .75 + .25 * Math.sin(t * 3);
+      cubeLight.intensity = 1.6 + .4 * Math.sin(t * 2.5);
+    }
+
+    // Tocar el cubo / la carta
+    const carta = document.getElementById('carta');
+    function abrirCarta() { carta.classList.remove('abre', 'leer'); carta.classList.add('on'); void carta.offsetWidth; carta.classList.add('abre'); setTimeout(() => carta.classList.add('leer'), 1900); }
+    function cerrarCarta() { carta.classList.remove('on', 'abre', 'leer'); }
+    document.getElementById('cerrar-carta').addEventListener('click', cerrarCarta);
+    carta.addEventListener('click', e => { if (e.target === carta) cerrarCarta(); });
+    const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+    function hitCube(e) {
+      if (!cubeGroup) return false;
+      const r = canvas.getBoundingClientRect();
+      ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera); return ray.intersectObject(cubeGroup, true).length > 0;
+    }
+    let down = null;
+    canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+    canvas.addEventListener('pointerup', e => {
+      if (!down) return; const d = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+      if (d < 10 && dt < 600 && hitCube(e)) abrirCarta();
+    });
+    canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') canvas.style.cursor = hitCube(e) ? 'pointer' : ''; });
+
+    const tick = () => {
+      window.requestAnimationFrame(tick);
+      let delta = clock.getDelta(); if (mixer) mixer.update(delta);
+      neonMaterial.uniforms.time.value += 0.075; neonMaterial2.uniforms.time.value += 0.09; fireEffect.update(0.016); animateCube();
+      controls.autoRotate = performance.now() > manualUntil;
+      controls.target.clamp(minPan, maxPan);
+      controls.update();
+      renderer.render(scene, camera); effect.render(scene, camera);
+    }
+
+    window.addEventListener('resize', () => {
+      sizes.width = window.innerWidth; sizes.height = window.innerHeight;
+      camera.aspect = sizes.width / sizes.height; camera.updateProjectionMatrix();
+      renderer.setSize(sizes.width, sizes.height); renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      getControls(); getCamera();
+    });
+
+    getModels(); getLights(); getControls(); getCamera(); tick();
+    // ...existing code...
+  </script>
+</body>
+</html>
