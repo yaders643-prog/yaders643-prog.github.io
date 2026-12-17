@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Título que aparece en la pestaña del navegador -->
+<title>Huevito</title>
+
+<!-- Imagen pequeña (favicon) que aparece en la pestaña -->
+<link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/yaders643-prog/favicons/1e55d8b47274b6f7d8a3b609d985a6d6ce22f383/IMG-20261125-WA1292.jpg">
+
+<!-- Nombre del autor de la página -->
+<meta name="author" content="Yader Sanchez">
+
+<!-- Derechos de autor -->
+<meta name="copyright" content="Todos los derechos reservados Yader Sanchez">
+
+<!-- Título que aparece al compartir el enlace -->
+<meta property="og:title" content="Te quiero mucho">
+
+<!-- Descripción que aparece al compartir el enlace -->
+<meta property="og:description" content="Un pequeño huevito, mucho cariño y una sorpresa que está por nacer. 🐣❤️ Porque las cosas más bonitas nacen cuando se cuidan con amor. 🥰✨">
+
+<!-- Imagen que aparece al compartir el enlace -->
+<meta property="og:image" content="https://raw.githubusercontent.com/yaders643-prog/imagenes-web/84f158518d3e2b87726227e5b8e18565f6b9b9dc/YMS.jpg">
+
+<!-- Dirección de tu página web -->
+<meta property="og:url" content="https://yaders643-prog.github.io/Panda.html">
+
+<!-- Indica que el contenido compartido es un sitio web -->
+<meta property="og:type" content="website">
+
+<!-- Permite mostrar una imagen grande al compartir en Twitter/X -->
+<meta name="twitter:card" content="summary_large_image">
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#6b4550;--rose:#ec7f9c;--blush:#f7c3d0;--cream:#fff6e5;--sun:#ffd84a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;font-family:'Fredoka','Trebuchet MS',sans-serif;color:var(--ink);background:linear-gradient(165deg,#fff1f5,#fff8ea 55%,#ffeef3);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+main{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 16px;text-align:center}
+h1{margin:0;font-weight:600;font-size:clamp(1.7rem,6.5vw,2.4rem);color:var(--rose);letter-spacing:.2px}
+#sub{margin:.4rem 0 0;font-size:1.05rem;color:#a86a7a;min-height:1.6em;transition:opacity .5s}
+#bg{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#bg i{position:absolute;font-style:normal;animation:drift var(--t) ease-in-out var(--d) infinite alternate}
+@keyframes drift{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-22px) rotate(10deg)}}
+
+.stage{position:relative;width:220px;height:310px;margin:10px 0 0;perspective:800px;touch-action:none}
+@media(max-height:720px){.stage{scale:.82;margin:-22px 0 -24px}}
+#tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out}
+#float{position:absolute;inset:0;transform-origin:50% 85%;animation:eggWiggle 2.3s ease-in-out infinite}
+/* Balanceos cortitos e irregulares, como un pollito moviéndose dentro del cascarón */
+@keyframes eggWiggle{0%,100%{transform:translate(0,0) rotate(0)}4%{transform:translate(-3px,0) rotate(-2deg)}8%{transform:translate(3px,0) rotate(2.2deg)}12%{transform:translate(-2px,1px) rotate(-1.5deg)}16%{transform:translate(2px,0) rotate(1.4deg)}21%{transform:translate(0,0) rotate(0)}55%{transform:translate(0,0) rotate(0)}59%{transform:translate(-2px,0) rotate(-1.6deg)}63%{transform:translate(2px,1px) rotate(1.8deg)}67%{transform:translate(-1px,0) rotate(-1deg)}71%,100%{transform:translate(0,0) rotate(0)}}
+.shadow{position:absolute;left:35px;bottom:6px;width:150px;height:20px;border-radius:50%;background:rgba(220,130,150,.25);filter:blur(6px)}
+.egg{position:absolute;left:10px;top:40px;width:200px;height:250px;transform-origin:50% 100%;filter:drop-shadow(0 12px 12px rgba(224,130,150,.28));cursor:pointer;outline:none}
+.half{position:absolute;inset:0;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+background:radial-gradient(circle at 33% 22%,rgba(255,255,255,.95) 0 6%,transparent 20%),
+radial-gradient(circle at 62% 24%,#f6b9c8 0 3.2%,transparent 3.6%),radial-gradient(circle at 20% 56%,#f6b9c8 0 2.6%,transparent 3%),
+radial-gradient(circle at 80% 62%,#f9d27a 0 3%,transparent 3.4%),radial-gradient(circle at 44% 78%,#f9d27a 0 2.4%,transparent 2.8%),
+radial-gradient(circle at 70% 86%,#f6b9c8 0 2.6%,transparent 3%),
+radial-gradient(circle at 40% 35%,#fffdf6,#fdeedd 60%,#f1d3c0);
+box-shadow:inset -16px -20px 30px rgba(222,150,150,.3),inset 8px 10px 16px rgba(255,255,255,.75)}
+.top{z-index:3;clip-path:polygon(0 0,100% 0,100% 55%,88% 47%,75% 57%,62% 47%,50% 57%,38% 47%,25% 57%,12% 47%,0 55%)}
+.bot{z-index:2;clip-path:polygon(0 55%,12% 47%,25% 57%,38% 47%,50% 57%,62% 47%,75% 57%,88% 47%,100% 55%,100% 100%,0 100%)}
+.face{position:absolute;inset:0}
+.e{position:absolute;top:35%;width:9px;height:12px;background:var(--ink);border-radius:50%;animation:blink 4.5s infinite}
+.el{left:33%}.er{left:60%}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.bl{position:absolute;top:42%;width:24px;height:13px;border-radius:50%;background:#ff9fb4;opacity:.6;filter:blur(1px)}
+.bl.l{left:22%}.bl.r{left:65%}
+.m{position:absolute;top:41%;left:46%;width:14px;height:7px;border-bottom:3px solid var(--ink);border-radius:0 0 14px 14px}
+.egg.love .e{height:7px;width:14px;background:none;border:3px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;animation:none}
+.egg.love .m{height:11px;width:12px;border:0;background:#ff8aa5;border-radius:2px 2px 12px 12px}
+.cr{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 5px #ffe58a);pointer-events:none}
+.cr path{fill:none;stroke:#a9784f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s}
+.egg.s1 .p1,.egg.s2 .p2,.egg.s2 .p3,.egg.s3 .p4,.egg.s3 .p5{stroke-dashoffset:0}
+.squish{animation:squish .55s}
+@keyframes squish{30%{transform:scale(1.09,.9)}60%{transform:scale(.95,1.06) rotate(-2deg)}100%{transform:none}}
+.shake{animation:shake .38s infinite}
+.shake.s3{animation-duration:.22s}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg) translateX(-4px)}75%{transform:rotate(7deg) translateX(4px)}}
+
+.chick{position:absolute;left:25px;top:70px;width:150px;height:150px;z-index:1;opacity:0;transform:translateY(70px) scale(.5);transform-origin:50% 100%}
+.chick.rise,.chick.out,.chick.hop{opacity:1}
+.chick.rise{animation:rise 1.2s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes rise{from{transform:translateY(70px) scale(.5)}to{transform:translateY(-30px) scale(1)}}
+.chick.out{z-index:4;animation:out 1s forwards}
+@keyframes out{0%{transform:translateY(-30px)}45%{transform:translateY(-90px) scale(.96,1.05)}80%{transform:translateY(40px) scale(1.1,.88)}100%{transform:translateY(34px) scale(1.06,.94)}}
+.chick.hop{z-index:4;animation:hop 1.5s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(34px) scale(1.06,.94)}18%{transform:translateY(34px) scale(.96,1.05)}50%{transform:translateY(0) scale(.98,1.03)}82%{transform:translateY(34px) scale(1.07,.93)}}
+.chick *{position:absolute}
+.cb{left:0;top:10px;width:150px;height:130px;border-radius:50% 50% 46% 46%/55% 55% 45% 45%;background:radial-gradient(circle at 35% 28%,#fff6aa,#ffd84a 58%,#f7bd30);box-shadow:inset -9px -12px 20px rgba(238,160,30,.35),inset 6px 8px 12px rgba(255,255,255,.5)}
+.tuft{top:-4px;left:64px;width:11px;height:24px;background:#ffd84a;border-radius:50% 50% 0 50%;transform:rotate(-12deg)}
+.tuft.b{left:76px;height:20px;transform:rotate(22deg)}
+.eye{top:52px;width:13px;height:16px;background:#4b3032;border-radius:50%;animation:blink 4s infinite;z-index:2}
+.eye::after{content:"";left:3px;top:3px;width:4px;height:4px;background:#fff;border-radius:50%}
+.eye.l{left:38px}.eye.r{left:99px}
+.happy .eye{top:55px;width:18px;height:10px;background:none;border:4px solid #4b3032;border-bottom:0;border-radius:18px 18px 0 0;animation:none}
+.happy .eye::after{display:none}
+.happy .eye.l{left:35px}.happy .eye.r{left:97px}
+.ch{top:72px;width:22px;height:13px;background:#ff9fb4;opacity:.65;border-radius:50%;filter:blur(1px)}
+.ch.l{left:20px}.ch.r{left:108px}
+.beak{left:66px;top:68px;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid #ff9a3c;z-index:2}
+.wing{top:76px;width:34px;height:56px;border-radius:50%;background:linear-gradient(#ffd84a,#f5b92c);z-index:4;box-shadow:inset -3px -4px 6px rgba(238,150,20,.4)}
+.wing.l{left:20px;transform:rotate(14deg)}.wing.r{right:20px;transform:rotate(-14deg)}
+.happy .wing{animation:wig 1.5s ease-in-out infinite}
+@keyframes wig{50%{translate:0 -3px}}
+.ft{top:136px;width:24px;height:10px;background:#ff9a3c;border-radius:50% 50% 30% 30%}
+.ft.l{left:38px}.ft.r{left:88px}
+.mail{left:38px;top:96px;width:74px;height:48px;z-index:3;background:#fffaf0;border:2px solid #f4b8c6;border-radius:5px;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.7,.5,1)}
+.happy .mail{transform:scale(1)}
+.mail::before{content:"";left:0;top:0;width:100%;height:60%;background:#f4b8c6;clip-path:polygon(0 0,100% 0,50% 100%)}
+.mail::after{content:"♥";left:0;right:0;top:20px;text-align:center;font-size:13px;color:#e65c82;line-height:1}
+
+.dock{position:relative;width:min(310px,82vw);height:98px;margin-top:6px}
+.dock>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:opacity .6s,transform .6s}
+#care.gone{opacity:0;transform:translateY(10px);pointer-events:none}
+#giftbox{opacity:0;transform:translateY(12px);pointer-events:none}
+#giftbox.show{opacity:1;transform:none;pointer-events:auto}
+.row{width:100%;display:flex;justify-content:space-between;font-size:.9rem;color:#a86a7a}
+.bar{position:relative;width:100%;height:18px;background:rgba(255,255,255,.85);border:2px solid #fbcfda;border-radius:99px}
+#fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffc7d4,#ff8fab);transition:width .5s cubic-bezier(.3,1.2,.5,1);position:relative}
+#fill::after{content:"♥";position:absolute;right:-8px;top:-7px;font-size:20px;color:#ff6f95;text-shadow:0 0 6px #fff;line-height:1}
+#hint{font-size:1rem;min-height:1.4em}
+.btn{font:500 1.1rem 'Fredoka',sans-serif;color:#fff;background:linear-gradient(135deg,#ff9fb8,#ef6f94);border:0;border-radius:99px;padding:13px 30px;cursor:pointer;box-shadow:0 8px 18px rgba(239,111,148,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}.btn:active{transform:scale(.97)}
+.btn:focus-visible,.egg:focus-visible,#mus:focus-visible{outline:3px solid #ff6f95;outline-offset:3px}
+#mus{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:60;width:44px;height:44px;border-radius:50%;border:2px solid #fbcfda;background:rgba(255,255,255,.85);color:var(--rose);font-size:22px;cursor:pointer;line-height:1}
+#mus.off{color:#c9a0ab}
+#mus.off::after{content:"";position:absolute;left:11px;top:21px;width:22px;height:2px;background:#c9a0ab;transform:rotate(-45deg)}
+.fx{position:fixed;pointer-events:none;z-index:40;text-shadow:0 0 6px #fff}
+
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(255,238,243,.82);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .6s;perspective:900px}
+.ov.on{opacity:1;pointer-events:auto}
+.env{position:absolute;width:min(290px,78vw);aspect-ratio:3/2;background:#f6c3cf;border-radius:10px;box-shadow:0 14px 30px rgba(224,130,150,.35);opacity:0;transform:translateY(40px) scale(.8);transition:transform .9s cubic-bezier(.2,.9,.3,1),opacity .6s}
+.ov.on .env{opacity:1;transform:none}
+.env>*{position:absolute;left:0;width:100%}
+.pocket{top:0;height:100%;background:#fbdde5;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3;border-radius:0 0 10px 10px}
+.flap{top:0;height:58%;background:#f2aebd;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:4;transition:transform .9s ease,z-index 0s .45s}
+.flap i{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-style:normal;color:#e65c82;font-size:22px;transition:opacity .3s}
+.paper{left:6%;width:88%;top:8%;height:86%;background:repeating-linear-gradient(#fffaf0 0 15px,#f6dfe4 15px 16px);border-radius:4px;z-index:2;transition:transform 1s cubic-bezier(.3,.8,.3,1)}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .flap i{opacity:0}
+.env.open .paper{transform:translateY(-58%)}
+.ov.read .env{opacity:0;transform:translateY(80px) scale(.85)}
+.card{position:relative;width:min(440px,92vw);max-height:86dvh;overflow:auto;padding:36px 32px 26px;text-align:left;background:radial-gradient(circle at 20% 10%,#fffdf6,var(--cream) 60%,#fdecd2);border-radius:14px;box-shadow:0 20px 50px rgba(224,130,150,.4),inset 0 0 0 6px var(--cream),inset 0 0 0 7px #f7c3d0;opacity:0;pointer-events:none;transform:translateY(70px) rotateX(-25deg) scale(.7);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.9,.3,1)}
+.ov.read .card{opacity:1;pointer-events:auto;transform:none;transition-delay:.2s}
+.card::before,.card::after{position:absolute;color:#f4a3b9;font-size:20px;line-height:1}
+.card::before{content:"✿";top:14px;left:18px}.card::after{content:"♡";top:14px;right:18px}
+.card h2{margin:0 0 10px;font:700 2.8rem/1 'Caveat',cursive;color:var(--rose);text-align:center}
+.card p{margin:0 0 .85rem;font:500 1.38rem/1.45 'Caveat',cursive;color:var(--ink);opacity:0;transform:translateY(10px);transition:opacity .9s,transform .9s;transition-delay:calc(var(--d)*1s + .9s)}
+.ov.read .card p,.ov.read .card h2~.btn{opacity:1;transform:none}
+.card p.end{text-align:center;font-size:1.6rem;color:var(--rose);margin-bottom:1rem}
+.card .btn{display:block;margin:0 auto;font-size:1rem;padding:10px 24px;opacity:0;transition:opacity .9s 4.6s,transform .2s}
+@media(prefers-reduced-motion:reduce){#bg i,#float,.shadow,.chick.hop{animation:none}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<button id="mus" class="off" aria-label="Activar o desactivar la música">♪</button>
+<main>
+  <h1>Un pequeño regalo para ti</h1>
+  <p id="sub">Hay una pequeña sorpresa esperando por ti</p>
+  <div class="stage" id="stage">
+    <div class="shadow"></div>
+    <div id="tilt"><div id="float">
+      <div class="egg" id="egg" role="button" tabindex="0" aria-label="Huevito: toca y acaricia para darle cariño">
+        <div class="chick" id="chick">
+          <div class="cb"></div><span class="tuft"></span><span class="tuft b"></span>
+          <span class="eye l"></span><span class="eye r"></span><span class="ch l"></span><span class="ch r"></span><span class="beak"></span>
+          <span class="mail"></span><span class="wing l"></span><span class="wing r"></span><span class="ft l"></span><span class="ft r"></span>
+        </div>
+        <div class="half bot" id="bot"></div>
+        <div class="half top" id="top"><div class="face"><span class="e l"></span><span class="e r"></span><span class="bl l"></span><span class="bl r"></span><span class="m"></span></div></div>
+      </div>
+    </div></div>
+  </div>
+  <div class="dock">
+    <div id="care">
+      <div style="width:100%"><div class="row"><span>Cariño</span><span id="pct">0%</span></div><div class="bar"><div id="fill"></div></div></div>
+      <span id="hint">Toca el huevito con cariño</span>
+    </div>
+    <div id="giftbox"><button class="btn" id="openBtn">Abrir mi cartilla</button></div>
+  </div>
+</main>
+
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="env" id="env"><div class="paper"></div><div class="flap"><i>♥</i></div><div class="pocket"></div></div>
+  <article class="card" id="card" aria-label="Carta de amor">
+    <h2>¡Sorpresa!</h2>
+    <p style="--d:0">Quizás no sea el regalo más grande del mundo, pero quería darte algo especial. Este pequeño pollito nació después de recibir mucho cariño, y ahora viene a entregarte algo que también nace de mi corazón.</p>
+    <p style="--d:1">Quiero recordarte lo mucho que significas para mí, lo bonito que es tenerte en mi vida y lo feliz que me hace compartir momentos contigo.</p>
+    <p style="--d:2">Así como cuidaste este pequeño huevito hasta verlo nacer, espero que siempre cuidemos este cariño tan bonito que tenemos.</p>
+    <p class="end" style="--d:3">Te quiero muchísimo. ❤️</p>
+    <button class="btn" id="closeBtn">Volver al pollito</button>
+  </article>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), P=a=>a[Math.floor(Math.random()*a.length)], R=(a,b)=>a+Math.random()*(b-a);
+const egg=$('#egg'),top_=$('#top'),bot=$('#bot'),chick=$('#chick'),tilt=$('#tilt'),flt=$('#float'),stage=$('#stage');
+const fill=$('#fill'),pct=$('#pct'),hint=$('#hint'),sub=$('#sub'),care=$('#care'),gift=$('#giftbox');
+const ov=$('#ov'),env=$('#env'),cols=['#ff7fa0','#ffa6bd','#f06b92','#ffd35c','#ffb3c6'];
+let prog=0,state='care',dist=0,last=null,loveT;
+
+/* fondo discreto: flores, corazones y destellos */
+const bg=$('#bg');
+for(let i=0;i<20;i++){const e=document.createElement('i');e.textContent=P(['✿','❀','♡','✦','♥','✧']);
+e.style.cssText=`left:${R(2,96)}%;top:${R(3,94)}%;font-size:${R(11,22)}px;color:${P(['#f9b4c6','#fbc9d5','#ffd96b','#f7a1b8'])};opacity:${R(.3,.6)};--t:${R(4,8)}s;--d:${R(-6,0)}s`;bg.appendChild(e)}
+
+/* grietas */
+const crack='<svg class="cr" viewBox="0 0 200 250"><path class="p1" pathLength="1" d="M100 18 L91 48 L109 68 L95 98 L112 124"/><path class="p2" pathLength="1" d="M112 124 L136 134 L128 160 L152 176"/><path class="p3" pathLength="1" d="M95 98 L70 110 L77 138 L50 152"/><path class="p4" pathLength="1" d="M112 124 L98 152 L108 182 L92 206"/><path class="p5" pathLength="1" d="M109 68 L138 62 L148 86 L172 92"/></svg>';
+top_.insertAdjacentHTML('beforeend',crack);bot.insertAdjacentHTML('beforeend',crack);
+
+/* corazones y destellos */
+function fx(x,y,n,spread=70,dur=1){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fx';s.textContent=P(['♥','♥','♡','✦','✧']);
+s.style.cssText=`left:${x}px;top:${y}px;font-size:${R(12,28)}px;color:${P(cols)}`;document.body.appendChild(s);
+const dx=R(-spread,spread),dy=-R(40,spread*1.5);
+s.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:0},{opacity:1,offset:.2},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(1) rotate(${dx/3}deg)`,opacity:0}],{duration:R(900,1600)*dur,easing:'ease-out'}).onfinish=()=>s.remove()}}
+
+/* progreso */
+const tips=[[0,'Toca el huevito con cariño'],[25,'Le gusta. Sigue acariciándolo'],[50,'Se siente calentito…'],[75,'Algo se mueve por dentro'],[92,'¡Ya casi!']];
+function add(v){if(state!=='care')return;prog=Math.min(100,prog+v);fill.style.width=prog+'%';pct.textContent=Math.floor(prog)+'%';
+tips.forEach(h=>{if(prog>=h[0])hint.textContent=h[1]});if(prog>=100){state='hatching';setTimeout(hatch,600)}}
+function squish(){egg.classList.remove('squish');void egg.offsetWidth;egg.classList.add('squish')}
+function love(){egg.classList.add('love');clearTimeout(loveT);loveT=setTimeout(()=>egg.classList.remove('love'),1100)}
+
+egg.addEventListener('pointerdown',e=>{if(state!=='care')return;startMusic();squish();love();add(5.5);fx(e.clientX,e.clientY,6)});
+egg.addEventListener('pointermove',e=>{if(state!=='care')return;
+if(last)dist+=Math.hypot(e.clientX-last[0],e.clientY-last[1]);last=[e.clientX,e.clientY];
+if(dist>70){dist=0;love();add(1.4);fx(e.clientX,e.clientY,2,45)}});
+egg.addEventListener('pointerleave',()=>{last=null});
+egg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&state==='care'){e.preventDefault();startMusic();const r=egg.getBoundingClientRect();squish();love();add(5.5);fx(r.left+r.width/2,r.top+r.height/2,6)}});
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;
+tilt.style.transform=`rotateY(${nx*22}deg) rotateX(${-ny*18}deg)`});
+stage.addEventListener('pointerleave',()=>{tilt.style.transform=''});
+
+/* nacimiento */
+const T=(f,ms)=>setTimeout(f,ms);
+function hatch(){care.classList.add('gone');sub.textContent='¡Algo se está moviendo!';egg.classList.remove('squish');egg.classList.add('shake');
+T(()=>egg.classList.add('s1'),400);
+T(()=>{egg.classList.add('s2');const r=egg.getBoundingClientRect();fx(r.left+r.width/2,r.top+60,5,90)},1300);
+T(()=>{egg.classList.add('s3','shake');const r=egg.getBoundingClientRect();fx(r.left+r.width/2,r.top+90,6,100)},2200);
+T(breakShell,3100)}
+function breakShell(){egg.classList.remove('shake');flt.style.animation='none';
+const r=egg.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.45;
+top_.animate([{transform:'none',opacity:1},{transform:'translate(-10px,-30px) rotate(-8deg)',opacity:1,offset:.25},{transform:'translate(-60px,-210px) rotate(-38deg)',opacity:0}],{duration:1300,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'});
+bot.animate([{transform:'none'},{transform:'scale(1.06,.93)',offset:.3},{transform:'none'}],{duration:700});
+/* trocitos de cascarón */
+for(let i=0;i<12;i++){const f=document.createElement('div'),s=R(12,26);
+f.style.cssText=`position:absolute;z-index:5;left:${R(30,160)}px;top:${R(60,120)}px;width:${s}px;height:${s}px;background:#fdeedd;border:1px solid #f1d3c0;clip-path:polygon(0 100%,50% 0,100% 90%)`;egg.appendChild(f);
+f.animate([{transform:'none',opacity:1},{transform:`translate(${R(-170,170)}px,${R(-190,-40)}px) rotate(${R(-300,300)}deg)`,opacity:1,offset:.55},{transform:`translate(${R(-220,220)}px,${R(60,150)}px) rotate(${R(-500,500)}deg)`,opacity:0}],{duration:R(1100,1700),easing:'ease-out'}).onfinish=()=>f.remove()}
+fx(cx,cy,14,130);
+T(()=>chick.classList.add('rise'),200);
+T(()=>{chick.classList.remove('rise');chick.classList.add('out');fx(cx,cy,8,110)},1500);
+T(()=>{chick.classList.remove('out');chick.classList.add('hop');chick.classList.add('happy');sub.textContent='Nació con mucho cariño… y trae algo para ti';
+setInterval(()=>{const c=chick.getBoundingClientRect();fx(c.left+c.width/2+R(-120,120),c.top+R(20,120),1,28,2)},380)},2600);
+T(()=>{gift.classList.add('show');state='born'},4000)}
+
+/* carta */
+$('#openBtn').addEventListener('click',()=>{ov.classList.remove('read');env.classList.remove('open');ov.classList.add('on');ov.setAttribute('aria-hidden','false');
+T(()=>env.classList.add('open'),1100);
+T(()=>{ov.classList.add('read');fx(innerWidth/2,innerHeight/2,12,160)},2600)});
+$('#closeBtn').addEventListener('click',()=>{ov.classList.remove('on','read');ov.setAttribute('aria-hidden','true')});
+
+/* música: comienza al tocar el huevito */
+const audio=new Audio('https://github.com/yaders643-prog/M-sica-amor./raw/c3a688af05011a29be2656c4c2e53fe802fa1ce4/Golden-Bronw.mp3');
+audio.loop=true;
+audio.preload='auto';
+audio.volume=0.55;
+let on=false;
+function startMusic(){
+  if(on)return;
+  audio.play().then(()=>{
+    on=true;
+    $('#mus').classList.remove('off');
+  }).catch(err=>{
+    on=false;
+    $('#mus').classList.add('off');
+    console.warn('No se pudo reproducir el audio:',err);
+  });
+}
+function stopMusic(){
+  audio.pause();
+  on=false;
+  $('#mus').classList.add('off');
+}
+$('#mus').addEventListener('click',()=>{if(on)stopMusic();else startMusic();});
+})();
+</script>
+</body>
+</html>
