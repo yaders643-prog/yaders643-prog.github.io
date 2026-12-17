@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Título que aparece en la pestaña del navegador -->
+<title>Jesus</title>
+
+<!-- Imagen pequeña (favicon) que aparece en la pestaña -->
+<link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/yaders643-prog/favicons/1e55d8b47274b6f7d8a3b609d985a6d6ce22f383/IMG-20261125-WA1292.jpg">
+
+<!-- Nombre del autor de la página -->
+<meta name="author" content="Yader Sanchez">
+
+<!-- Derechos de autor -->
+<meta name="copyright" content="Todos los derechos reservados Yader Sanchez">
+
+<!-- Título que aparece al compartir el enlace -->
+<meta property="og:title" content="Te quiero mucho 💕">
+
+<!-- Descripción que aparece al compartir el enlace -->
+<meta property="og:description" content="Un pequeño mensaje, mucho cariño y algo que llevo tiempo queriendo decirte. 💌❤️ Porque lo más bonito empieza cuando uno se atreve. 🥰✨">
+  
+<!-- Imagen que aparece al compartir el enlace -->
+<meta property="og:image" content="https://raw.githubusercontent.com/yaders643-prog/imagenes-web/refs/heads/main/amor3.jpg">
+
+<!-- Dirección de tu página web -->
+<meta property="og:url" content="https://yaders643-prog.github.io/Correo.html">
+
+<!-- Indica que el contenido compartido es un sitio web -->
+<meta property="og:type" content="website">
+
+<!-- Permite mostrar una imagen grande al compartir en Twitter/X -->
+<meta name="twitter:card" content="summary_large_image"> 
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#FBF1E6;--arena:#F0D9C6;--rosa:#D9627A;--vino:#9C2F4A;--texto:#2E1420;--gris:#8A6672}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--crema);color:var(--texto);font-family:'Crimson Pro',serif;overflow-x:hidden}
+canvas#petalos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.mancha{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px)}
+.m1{width:520px;height:520px;background:radial-gradient(circle,#D9627A,#F2A28C);top:-120px;right:-120px;opacity:.25}
+.m2{width:400px;height:400px;background:radial-gradient(circle,#9C2F4A,#D9627A);bottom:60px;left:-140px;opacity:.14}
+.contenedor{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:0 2rem}
+.portada{min-height:100vh;display:grid;grid-template-rows:1fr auto 1fr;padding:4rem 0}
+.sello{justify-self:end;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gris);padding-top:2rem;opacity:0;animation:subir 1.2s ease-out .3s forwards}
+.portada-centro{align-self:center}
+.dedicatoria{font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--rosa);margin-bottom:1.5rem;opacity:0;animation:subir 1.2s ease-out .5s forwards}
+.titulo{font-family:'Playfair Display',serif;font-size:clamp(3.6rem,13vw,9rem);font-weight:400;line-height:.92;opacity:0;animation:subir 1.4s ease-out .7s forwards}
+.titulo span{font-style:italic;color:var(--vino);display:block;margin-left:2.5rem}
+.intro{margin-top:3rem;font-size:1.2rem;font-weight:300;line-height:1.85;color:var(--gris);font-style:italic;max-width:400px;opacity:0;animation:subir 1.4s ease-out 1s forwards}
+.scroll-hint{display:flex;flex-direction:column;align-items:center;gap:.5rem;align-self:end;padding-bottom:2rem;opacity:0;animation:subir 1.2s ease-out 1.5s forwards}
+.scroll-hint span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris)}
+.scroll-hint i{width:1px;height:50px;background:linear-gradient(to bottom,var(--rosa),transparent);display:block;animation:parpadear 2s ease-in-out infinite}
+@keyframes subir{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes parpadear{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes latir{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+.sep{display:flex;align-items:center;gap:1.2rem;margin:2rem 0}
+.sep-l{flex:1;height:1px;background:var(--arena)}
+.sep-o{color:var(--rosa);display:inline-block;animation:latir 2.4s ease-in-out infinite}
+.carta{padding:5rem 0 4rem}
+.intro-carta{font-size:1.1rem;color:var(--gris);font-style:italic;line-height:1.8;margin-bottom:3rem}
+.bloque{margin-bottom:5rem;opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
+.bloque.vis{opacity:1;transform:none}
+.etiqueta{font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;color:var(--rosa);margin-bottom:1.8rem;display:flex;align-items:center;gap:.8rem}
+.etiqueta::before{content:'';width:20px;height:1px;background:var(--rosa);flex-shrink:0}
+.v{font-family:'Playfair Display',serif;font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.65;display:block}
+.v.i{font-style:italic;color:var(--gris);font-size:clamp(1.2rem,2.5vw,1.6rem)}
+.v.a{color:var(--vino);font-style:italic}
+.v.s{font-family:'Crimson Pro',serif;font-size:clamp(1.05rem,2vw,1.3rem);font-weight:300;color:var(--gris);font-style:italic}
+.esp{display:block;height:1.1rem}
+.nota{border-left:2px solid var(--arena);padding-left:1.5rem;margin:2rem 0 2rem 2rem}
+.nota p{font-size:1.05rem;font-style:italic;color:var(--gris);line-height:1.7}
+.cita-bloque{background:var(--arena);border-radius:2px;padding:3rem 2.5rem;margin:4rem 0;position:relative;overflow:hidden;opacity:0;transform:translateY(20px);transition:opacity 1s ease,transform 1s ease}
+.cita-bloque.vis{opacity:1;transform:none}
+.cita-bloque::before{content:'\2764';position:absolute;top:-.5rem;left:1.2rem;font-size:5rem;color:rgba(217,98,122,.15);line-height:1}
+.cita-bloque p{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.55;position:relative;z-index:1}
+.cita-pie{margin-top:1.2rem!important;font-family:'Crimson Pro',serif!important;font-size:.78rem!important;letter-spacing:.3em;text-transform:uppercase;color:var(--rosa)!important;font-style:normal!important}
+.razones{list-style:none;counter-reset:r}
+.razones li{counter-increment:r;font-family:'Playfair Display',serif;font-size:1.25rem;line-height:1.5;padding:1rem 0 1rem 3rem;border-bottom:1px solid var(--arena);position:relative;opacity:0;transform:translateX(-14px);transition:all .8s ease}
+.razones li::before{content:counter(r);position:absolute;left:0;top:1.05rem;font-style:italic;color:var(--rosa);font-size:1.1rem}
+.razones.vis li{opacity:1;transform:none}
+.razones.vis li:nth-child(1){transition-delay:.1s}.razones.vis li:nth-child(2){transition-delay:.4s}.razones.vis li:nth-child(3){transition-delay:.7s}.razones.vis li:nth-child(4){transition-delay:1s}.razones.vis li:nth-child(5){transition-delay:1.3s}.razones.vis li:nth-child(6){transition-delay:1.6s}
+.pregunta{text-align:center;padding:5rem 0 3rem;opacity:0;transform:translateY(20px);transition:all 1.2s ease}
+.pregunta.vis{opacity:1;transform:none}
+.pregunta h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(2rem,6vw,3.2rem);line-height:1.2;margin-bottom:2.5rem}
+.pregunta h2 em{color:var(--vino)}
+.botones{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;min-height:60px;position:relative}
+.btn{font-family:'Crimson Pro',serif;font-size:1.15rem;padding:.85rem 2.2rem;border-radius:50px;border:1px solid var(--rosa);cursor:pointer;transition:all .25s}
+.btn.si{background:var(--rosa);color:#fff}
+.btn.si:hover{background:var(--vino);transform:scale(1.06)}
+.btn.no{background:transparent;color:var(--gris)}
+.btn.no:hover{border-color:var(--vino);color:var(--vino)}
+.final{display:none;text-align:center;padding:2rem 0}
+.final.on{display:block;animation:subir 1.2s ease-out}
+.final .corazon{font-size:4rem;color:var(--rosa);display:inline-block;animation:latir 1.6s ease-in-out infinite}
+.final p{font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;margin-top:1rem;line-height:1.6}
+.final-cita{margin:2rem 0 0}
+.firma{padding:4rem 0 9rem;text-align:right;opacity:0;transform:translateY(20px);transition:all 1.2s ease}
+.firma.vis{opacity:1;transform:none}
+.firma .ln{width:80px;height:1px;background:var(--rosa);margin-left:auto;margin-bottom:1.5rem}
+.firma .nm{font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;display:block}
+.firma .sub{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin-top:.5rem;display:block}
+.audio-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:linear-gradient(to top,rgba(46,20,32,.95),rgba(46,20,32,.75));backdrop-filter:blur(12px);padding:.9rem 2rem calc(.9rem + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:1.2rem;border-top:1px solid rgba(217,98,122,.25)}
+.audio-btn{background:none;border:1px solid rgba(217,98,122,.6);border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--rosa);flex-shrink:0}
+.audio-btn svg{width:16px;height:16px;fill:currentColor}
+.audio-track{font-style:italic;font-size:.85rem;color:#C9A5B0;white-space:nowrap}
+.audio-progress-wrap{flex:1;display:flex;flex-direction:column;gap:.35rem}
+input[type=range]{-webkit-appearance:none;appearance:none;height:2px;background:rgba(217,98,122,.3);border-radius:2px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:var(--rosa)}
+.audio-progress{width:100%}
+.audio-vol{width:70px;flex-shrink:0}
+.audio-times{display:flex;justify-content:space-between;font-size:.65rem;color:#C9A5B0}
+@media(max-width:520px){.audio-vol,.audio-track{display:none}}
+</style>
+</head>
+<body>
+<canvas id="petalos"></canvas>
+<div class="mancha m1"></div><div class="mancha m2"></div>
+<div class="contenedor">
+
+<section class="portada">
+  <p class="sello">Para Jes&uacute;s</p>
+  <div class="portada-centro">
+    <p class="dedicatoria">Una carta que s&iacute; te env&iacute;o</p>
+    <h1 class="titulo">Jes&uacute;s,<span>me encantas.</span></h1>
+    <p class="intro">Empez&oacute; con una pantalla,<br>un video y un mensaje.<br>Y se volvi&oacute; lo mejor de mis d&iacute;as.</p>
+  </div>
+  <div class="scroll-hint"><span>leer</span><i></i></div>
+</section>
+
+<article class="carta">
+  <p class="intro-carta bloque" data-ob>Hay cosas que no quiero dejar para despu&eacute;s.<br>Estas son algunas.</p>
+  <div class="sep"><div class="sep-l"></div><span class="sep-o">&#10084;</span><div class="sep-l"></div></div>
+
+  <div class="bloque" data-ob>
+    <div class="etiqueta">I &mdash; C&oacute;mo empez&oacute; todo</div>
+    <span class="v">Nos conocimos por TikTok.</span>
+    <span class="v">Quiz&aacute; para el mundo</span>
+    <span class="v">fue solo un video m&aacute;s.</span>
+    <span class="esp"></span>
+    <span class="v i">Para m&iacute; fue el inicio</span>
+    <span class="v i">de algo que no esperaba.</span>
+    <span class="esp"></span>
+    <span class="v s">Nadie me avis&oacute; que detr&aacute;s de una pantalla</span>
+    <span class="v s">pod&iacute;a estar alguien tan real.</span>
+  </div>
+
+  <div class="bloque" data-ob>
+    <div class="etiqueta">II &mdash; El momento en que supe</div>
+    <span class="v">No fue un d&iacute;a especial.</span>
+    <span class="esp"></span>
+    <span class="v">Fue un d&iacute;a cualquiera,</span>
+    <span class="v">en que me descubr&iacute; esperando</span>
+    <span class="v a">tu mensaje antes que cualquier otra cosa.</span>
+    <span class="esp"></span>
+    <span class="v i">Eso es lo m&aacute;s bonito de querer a alguien:</span>
+    <span class="v i">no llega con ruido,</span>
+    <span class="v i">un d&iacute;a simplemente ya est&aacute;s en todo lo que pienso.</span>
+  </div>
+
+  <div class="cita-bloque" data-ob>
+    <p>Quise decirte que me gustas<br>con la misma urgencia con que ahora<br>quiero quedarme.</p>
+    <p class="cita-pie">&mdash; una confesi&oacute;n a tiempo</p>
+  </div>
+
+  <div class="bloque" data-ob>
+    <div class="etiqueta">III &mdash; Lo que guardo</div>
+    <span class="v">La primera conversaci&oacute;n larga.</span>
+    <span class="v">Y todas las que no quise</span>
+    <span class="v">terminar.</span>
+    <span class="esp"></span>
+    <span class="v i">Tu forma de re&iacute;rte,</span>
+    <span class="v i">de contar las cosas,</span>
+    <span class="v i">de hacer que hasta lo simple</span>
+    <span class="v i">se sienta como un buen plan.</span>
+    <span class="esp"></span>
+    <div class="nota"><p>Lo guardo todo, porque s&eacute; para qu&eacute; sirve:<br>para recordarme, en los d&iacute;as grises,<br>lo afortunada que soy.</p></div>
+  </div>
+
+  <div class="bloque" data-ob>
+    <div class="etiqueta">IV &mdash; Lo que quiero decirte</div>
+    <span class="v">Quiero decirte, sin prisa,</span>
+    <span class="v a">te veo.</span>
+    <span class="esp"></span>
+    <span class="v">No como cumplido.</span>
+    <span class="v">Como lo que es:</span>
+    <span class="v i">la verdad m&aacute;s simple que tengo</span>
+    <span class="v i">y por fin me atrevo a entregar.</span>
+  </div>
+
+  <div class="bloque" data-ob>
+    <div class="etiqueta">V &mdash; Seis razones, para empezar</div>
+    <ol class="razones" data-ob>
+      <li>Contigo, hasta una pantalla se siente cerca.</li>
+      <li>Tu forma de ser hace que todo sea m&aacute;s f&aacute;cil.</li>
+      <li>Haces que lo simple se sienta como un plan perfecto.</li>
+      <li>Contigo el silencio no incomoda, abriga.</li>
+      <li>Me haces querer ser mejor, sin pedirlo.</li>
+      <li>Porque cuando hablamos, ya estoy en casa.</li>
+    </ol>
+  </div>
+
+  <div class="bloque" data-ob>
+    <div class="etiqueta">VI &mdash; Lo que sigue</div>
+    <span class="v">El mundo puede seguir girando.</span>
+    <span class="v">Yo quisiera conocerte a&uacute;n m&aacute;s,</span>
+    <span class="v">compartir tus ma&ntilde;anas,</span>
+    <span class="v a">y ganarme un lugar en tu historia.</span>
+    <span class="esp"></span>
+    <span class="v i">Y aunque d&eacute; un poco de miedo &mdash;</span>
+    <span class="v i">vale la pena decirlo.</span>
+    <span class="esp"></span>
+    <span class="v s">Sea cual sea tu respuesta,</span>
+    <span class="v s">te lo agradezco por leerme.</span>
+  </div>
+
+  <div class="sep"><div class="sep-l"></div><span class="sep-o">&#10084;</span><div class="sep-l"></div></div>
+
+  <div class="pregunta" data-ob>
+    <h2>Jes&uacute;s,<br>&iquest;quieres ser <em>mi novio</em>?</h2>
+    <div class="botones" id="botones">
+      <button class="btn si" onclick="resp(1)">S&iacute;, quiero</button>
+      <button class="btn no" onclick="resp(0)">Perm&iacute;teme pensarlo</button>
+    </div>
+    <div class="final" id="final">
+      <div class="corazon">&#10084;</div>
+      <p id="finalTxt"></p>
+    </div>
+  </div>
+
+  <div class="cita-bloque final-cita" data-ob>
+    <p>&laquo;No s&eacute; qu&eacute; pasar&aacute; ma&ntilde;ana, pero hoy tengo claro que quiero intentarlo contigo.&raquo;</p>
+  </div>
+
+  <div class="firma" data-ob>
+    <div class="ln"></div>
+    <span class="nm">ella</span>
+    <span class="sub">quien se atrevi&oacute; a escribirte &middot; mmxxvi</span>
+  </div>
+</article>
+</div>
+
+<div class="audio-bar">
+  <button class="audio-btn" onclick="togglePlay()"><svg viewBox="0 0 16 16"><path id="playIcon" d="M3 2.5l10 5.5-10 5.5z"/></svg></button>
+  <span class="audio-track">&#9834; una canci&oacute;n para ti</span>
+  <div class="audio-progress-wrap">
+    <input type="range" class="audio-progress" id="progress" value="0" min="0" step="0.01">
+    <div class="audio-times"><span id="cur">0:00</span><span id="dur">--:--</span></div>
+  </div>
+  <input type="range" class="audio-vol" id="vol" min="0" max="1" step="0.01" value="0.7">
+</div>
+
+<audio id="bgAudio" loop>
+  <source src="https://raw.githubusercontent.com/yaders643-prog/M-sica-amor./aa6e4a7f3ae1793c19d7e96b93794ee27402670b/Yaderrr.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('[data-ob]').forEach(el=>obs.observe(el));
+
+const audio=document.getElementById('bgAudio'),progress=document.getElementById('progress'),playIcon=document.getElementById('playIcon'),vol=document.getElementById('vol');
+audio.volume=.7;
+const playPath='M3 2.5l10 5.5-10 5.5z',pausePath='M3 2h3v12H3zm7 0h3v12h-3z';
+const fmt=s=>Math.floor(s/60)+':'+(Math.floor(s%60)+'').padStart(2,'0');
+function togglePlay(){if(audio.paused){audio.play();playIcon.setAttribute('d',pausePath)}else{audio.pause();playIcon.setAttribute('d',playPath)}}
+audio.addEventListener('timeupdate',()=>{if(!audio.duration)return;progress.max=audio.duration;progress.value=audio.currentTime;cur.textContent=fmt(audio.currentTime);dur.textContent=fmt(audio.duration)});
+progress.addEventListener('input',()=>audio.currentTime=progress.value);
+vol.addEventListener('input',()=>audio.volume=vol.value);
+
+function resp(s){
+  document.getElementById('botones').style.display='none';
+  document.getElementById('finalTxt').innerHTML=s?'Gracias por darme la oportunidad.<br>Prometo cuidar esto contigo.':'Tómate tu tiempo.<br>Aquí estaré, sin prisa.';
+  document.getElementById('final').classList.add('on');
+  if(s){for(let i=0;i<50;i++)petalos.push(nuevo(true));if(audio.paused)togglePlay()}
+}
+
+// petalos cayendo
+const cv=document.getElementById('petalos'),cx=cv.getContext('2d');
+let W,H;const petalos=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+addEventListener('resize',size);size();
+function nuevo(burst){return{x:Math.random()*W,y:burst?H+20:-20,r:6+Math.random()*9,v:(burst?-1:1)*(.4+Math.random()*1.1),vx:Math.random()*.8-.4,a:Math.random()*6,w:Math.random()*.03,c:['#D9627A','#F2A28C','#E88DA0','#9C2F4A'][Math.floor(Math.random()*4)],o:.25+Math.random()*.3,life:burst?260:1e9}}
+for(let i=0;i<12;i++){const p=nuevo();p.y=Math.random()*H;petalos.push(p)}
+function loop(){
+  cx.clearRect(0,0,W,H);
+  if(petalos.length<16&&Math.random()<.02)petalos.push(nuevo());
+  for(let i=petalos.length-1;i>=0;i--){
+    const p=petalos[i];p.y+=p.v;p.x+=p.vx+Math.sin(p.a)*.5;p.a+=p.w+.02;p.life--;
+    if(p.y>H+30||p.y<-60||p.life<=0){petalos.splice(i,1);continue}
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=p.o;cx.fillStyle=p.c;
+    cx.beginPath();cx.ellipse(0,0,p.r,p.r*.55,0,0,7);cx.fill();cx.restore();
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
