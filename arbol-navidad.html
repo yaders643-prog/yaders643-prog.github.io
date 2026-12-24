@@ -8,6 +8,8 @@
 html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#eaebe6,#c3d3e4 55%,#7f9cc0)}
 canvas{display:block;touch-action:none;cursor:grab}
 #cielo{position:fixed;inset:0 0 auto;height:30%;pointer-events:none}
+#indicaciones{position:fixed;left:50%;top:clamp(125px,19vh,190px);transform:translateX(-50%);z-index:1;width:min(88%,480px);color:#173b2b;text-align:center;font:bold clamp(14px,3.5vw,20px) Georgia,serif;line-height:1.45;-webkit-text-stroke:.35px #f7e7b0;text-shadow:0 1px 0 #fff4cf,0 2px 3px #fff,0 0 8px #f3d58a;pointer-events:none;animation:indicacion 1.15s steps(2,end) infinite}
+@keyframes indicacion{0%,100%{opacity:1}50%{opacity:.22}}
 #cielo i{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 12px 4px var(--c);animation:t 1.4s infinite}
 @keyframes t{0%,100%{opacity:1}50%{opacity:.12}}
 .capa{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;box-sizing:border-box;font-family:Georgia,serif;text-align:center}
@@ -43,6 +45,7 @@ font:bold 22px Georgia,serif;text-align:center;box-shadow:0 8px 30px #0009;anima
 </head>
 <body>
 <div id="cielo"></div>
+<div id="indicaciones">Toca los regalos para ver la magia<br>Toca las calcetas para ver la sorpresa</div>
 <div id="avisoNavidad">🎁 Disponible el 25 de diciembre 🎄</div>
 <button id="entrada" class="capa"><b>🎄</b>Toca para entrar</button>
 <div id="libro" class="capa"><div id="tomo"></div><div id="marca">Toca o desliza para pasar la página</div><button id="salir">Cerrar libro</button></div>
@@ -292,6 +295,7 @@ const visible=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
 const hit=rayo.intersectObjects(world.children,true).find(h=>visible(h.object));let o=hit&&hit.object;
 while(o&&!o.userData.frase&&!cajas.includes(o))o=o.parent;
 if(!o||!armado||ocupado)return;
+document.getElementById('indicaciones').style.display='none';
 if(!regalosHabilitados()){mostrarAviso();return}
 if(o.userData.frase){const pila=o.parent;pila.remove(o);pila.children.forEach(g=>{if(g.userData.col===o.userData.col&&g.userData.capa>o.userData.capa)g.position.y-=o.userData.h});piezas.forEach(k=>{if(k.pila)k.y=k.o.position.y});
 ocupado=true;const frase=o.userData.frase;
@@ -328,7 +332,7 @@ const yc=x=>{const t=x/400;return 12+136*t*(1-t)};
 for(let i=0;i<19;i++){const x=10+i*21.1,c=lc[i%8];h+=`<circle cx="${x}" cy="${yc(x)+6}" r="5" fill="${c}" style="filter:drop-shadow(0 0 6px ${c});animation-delay:-${(i%3)*.4}s"/>`}
 [60,153,247,340].forEach((x,i)=>{const c=i%2?'#2c5138':'#a3271f';h+=`<g transform="translate(${x-18},${yc(x)+4})"><g class="calceta" style="animation-delay:-${i*.7}s"><path d="M8 8H30V42Q30 52 40 56Q50 62 44 72Q38 80 24 74L12 66Q6 60 8 50Z" fill="${c}"/><path d="M12 30H30M10 40H30" stroke="#d9ac52" stroke-width="4"/><rect x="5" y="6" width="28" height="14" rx="5" fill="#f6f1e4"/><rect x="16" y="-2" width="6" height="12" rx="2" fill="#c29a3e"/></g></g>`});
 $('cielo').innerHTML=h+'</svg>';
-document.querySelectorAll('.calceta').forEach((c,i)=>c.onclick=()=>{caja=null;abrirLibro(LIBROS_CALCETAS[i])});
+document.querySelectorAll('.calceta').forEach((c,i)=>c.onclick=()=>{document.getElementById('indicaciones').style.display='none';caja=null;abrirLibro(LIBROS_CALCETAS[i])});
 /* música */
 let audioMusica=null;
 function musica(){if(MUSICA){audioMusica=new Audio(MUSICA);audioMusica.loop=true;audioMusica.preload="auto";
